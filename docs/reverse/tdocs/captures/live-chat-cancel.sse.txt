@@ -1,0 +1,11 @@
+# chat-cancel (step 7) 原始 SSE 帧（已脱敏）
+request: POST /api/v6/agentgateway/chat
+thread_id: (empty)
+prompt: 写一篇 800 字的文章
+http_status: 200
+x-trace-id: 853f13193fa0e8adb415ca1b80777db9
+frames: 1
+event_types: []
+thread_id_returned: (none)
+
+{"retcode":11007,"msg":"非法请求"}

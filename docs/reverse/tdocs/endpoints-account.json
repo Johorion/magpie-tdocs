@@ -1,0 +1,460 @@
+{
+  "sourcePackage": "C:/Users/baijiuya/AppData/Roaming/Tencent/xwechat/radium/users/88052066cd14a28feb5e6c933c7afb45/applet/packages/wxd45c635d754dbf59/848/OUTPUT/腾讯文档",
+  "scope": "登录态、账号、套餐、AI 积分（额度）",
+  "evidenceLevels": [
+    "反编译实证：代码里能读到调用点或响应字段读取点",
+    "抓包实证：本包内无抓包文件，本轮未产生",
+    "推断：多处代码交叉指向，但无直接调用点",
+    "未决：无法从本包确认"
+  ],
+  "endpoints": [
+    {
+      "path": "/v2/user/login",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "deps/18.js:2498",
+      "purpose": "QQ 小程序登录。body {login_method:\"QQMP\", mp_token:{code, appid:\"1108338344\", encrypted_data, iv}}。返回 {data:{uid, uid_key, docToken:{tinyId, sig}, ...}}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/cgi-bin/api/wechat/miniprogram/login",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "deps/18.js:2519",
+      "purpose": "微信小程序登录。body {code, appid:\"wxd45c635d754dbf59\"}，code 来自 wx.login。返回 {data:{uid, uid_key, docToken:{tinyId, sig}, wx_appid, wx_openid, wx_unionid}}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/cgi-bin/api/polling/key/login",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "deps/18.js:2597",
+      "purpose": "扫码确认登录：body {key, appid, code}，header cookie {utype}。用于小程序扫码完成网页端会话（key 来自二维码）",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/cgi-bin/api/wechat/bind",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "deps/18.js:2619",
+      "purpose": "扫码绑定微信：body {key}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/session/logout",
+      "method": "GET",
+      "host": "docs.qq.com",
+      "source": "deps/18.js:2644",
+      "purpose": "登出，清服务端会话",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/v2/util/auth/check",
+      "method": "POST",
+      "host": "docs.qq.com 或 saas.docs.qq.com",
+      "source": "deps/18.js:2576",
+      "purpose": "登录态有效性校验，读 data.valid；5 秒超时，失败时回退 valid=true",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/session/jump",
+      "method": "GET",
+      "host": "docs.qq.com",
+      "source": "deps/44.js:264",
+      "purpose": "网页端种登录态。query: target=<文档URL>, uid, uid_key, utype, wx_appid, wx_openid, wx_unionid, dark_mode_setting，可选 clear=1/clear_pskey=1。小程序 WebView 用它在 docs.qq.com 建立会话",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/cgi-bin/online_docs/user_info",
+      "method": "GET",
+      "host": "docs.qq.com 或 saas.docs.qq.com",
+      "source": "deps/18.js:373",
+      "purpose": "账号信息 + 会员信息。query get_vip_info=1。被读取字段：retcode, uin, tinyid, wx_openid, nick, avatar, vip(JSON 字符串或对象)",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/cgi-bin/online_docs/user_info/check",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "deps/18.js:385",
+      "purpose": "是否关注公众号，读 data.subscribe",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/personalize/owner/viplevel",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "deps/18.js:398",
+      "purpose": "文档所有者会员等级。body {file_id}；读 data.retcode、data.result.vip_level。另一调用 body {file_id, get_all:true} 返回 result 全体（deps/18.js:5504）",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/cgi-bin/online_docs/user_unbind",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "deps/18.js:414",
+      "purpose": "解绑账号。body {type}；type=1 微信态解绑、type=2 QQ 态解绑（调用点 packages/miniapp-account/user-unbind/user-unbind.js:121）",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/cgi-bin/online_docs/bind/permission/uid",
+      "method": "GET",
+      "host": "docs.qq.com",
+      "source": "deps/18.js:428",
+      "purpose": "绑定信息。读字段 qq_nick, qq_avatar, wx_nick, wx_avatar, allow_unbind, next_allow_unbind_time（packages/miniapp-account/user-unbind/user-unbind.js:47-70）",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/userinfo/set",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "deps/18.js:2559",
+      "purpose": "修改昵称与头像。body {nick, avatar, version}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/v2/user/attribute/get",
+      "method": "GET",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-privileges/share-panel/share-panel.js:7047",
+      "purpose": "用户属性。读 header.code 与 userAttribute（JSON 字符串，attributes:[{name,value}]）",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/v2/user/attribute/update",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-privileges/share-panel/share-panel.js:7100",
+      "purpose": "写用户属性。body {userAttribute: JSON.stringify({attributes:[{name,value}]})}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/team/userteam/count",
+      "method": "GET",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/85.js:119",
+      "purpose": "团队数量。读 result.teamCount, result.redNotifyCount, result.hasNotify",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/team/userteam/info",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/85.js:146",
+      "purpose": "团队详情。返回 data.result",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/team/share/token/parse",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/85.js:139",
+      "purpose": "解析团队分享 token。body {token}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/account-mgr/buddyone/status",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/home-v2/home-v2.js:148",
+      "purpose": "Buddy One 绑定状态。读 retcode 与 result.bound（boolean）。常量定义在同文件 :54",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/account/buddyone/upgrade-par",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-account/buddyone/bind.js:44",
+      "purpose": "Buddy One 绑定前置。body {scene:\"normal\"}；读 result.stateToken",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/vipcenter/info/all",
+      "method": "GET",
+      "host": "docs.qq.com",
+      "source": "deps/18.js:10901",
+      "purpose": "会员中心聚合。读 data.result.all.{info, vip, super_vip, super_vip_plus, buddy_one}；info 字段见 quota.md",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/vipcenter/notify",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "deps/18.js:10859",
+      "purpose": "会员到期/权益提示上报。body {vip_level, notify_situation}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/v2/vipcenter/aitoken/get-v2",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/home-v2/home-v2.js:137",
+      "purpose": "AI 积分总览。body {}。读 result 下 document*/combined*/buddyOne* 字段，完整清单见 quota.md。常量定义在 packages/miniapp-home/deps/78.js:1962",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/v2/vipcenter/aitoken/points/list",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/home-v2/home-v2.js:212",
+      "purpose": "文档积分流水。body {page, page_size, aggregate_by_task:true}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/v2/vipcenter/aitoken/points/buddy-one/list",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/home-v2/home-v2.js:212",
+      "purpose": "Buddy One 积分流水。body {page, page_size, start_time, end_time}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/v2/vipcenter/aitoken/list",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/home-v2/home-v2.js:212",
+      "purpose": "历史积分流水（旧规则）。body {page, pageSize}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/v2/vipcenter/aitoken/ack",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/home-v2/home-v2.js:191",
+      "purpose": "确认已展示新到账积分。body {}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/promotion/ai-task/list",
+      "method": "GET",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/home-v2/home-v2.js:242",
+      "purpose": "AI 任务与任务积分。读 result.task_groups/taskGroups、today_task_earned_points、newly_completed_task_ids",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/v2/vipcenter/aitoken/points/preference/set",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "deps/17.js:1929",
+      "purpose": "设置积分池偏好。请求字段 preferred_pool；响应 result.effectivePool/effectivePoolAvailable/explicitlySet/buddyOneBound/buddyOneActive/buddyOneStatusAvailable（来源：调试场景构造器 deps/17.js:2691-2713）。本包内无业务调用点，属网页端接口",
+      "evidence": "推断"
+    },
+    {
+      "path": "/v2/vipcenter/rights/get",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/45.js:141",
+      "purpose": "查功能权益次数。body {id:[ids]}；读 data.cgicode、data.result.info[0].rest/total",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/v2/vipcenter/rights/consume",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/45.js:123",
+      "purpose": "消耗功能权益次数。body {id, count}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/v2/vipcenter/right/get",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/home-v2/home-v2.js:3456",
+      "purpose": "单项权益。body {id}；读 result.info.total/rest。资产卡用 id=28 查文库权益",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/v2/file/suite/space",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/home-v2/home-v2.js:3414",
+      "purpose": "存储空间。body {}；读 result.total、result.used",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/agentgateway/chat",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:15595",
+      "purpose": "AI 助手对话（agent run）。额度不足时返回 retcode 439907",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/agentgateway/readstream",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:15595",
+      "purpose": "AI 助手流式读取。body {thread_id, cursor}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/agentgateway/runtimes",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:15133",
+      "purpose": "AI 会话列表。body {page, page_size, channel, file_id}；读 result.items/pagination",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/agentgateway/runtime/delete",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:15135",
+      "purpose": "删除 AI 会话。body {runtime_id}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/agentgateway/runtime/rename",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:15136",
+      "purpose": "重命名 AI 会话。body {runtime_id, runtime_name}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/agentgateway/runtime/pin",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:15137",
+      "purpose": "置顶 AI 会话。body {runtime_id, pinned}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/agentgateway/cancel",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:15138",
+      "purpose": "取消 AI 运行",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/agentgateway/history",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:15139",
+      "purpose": "AI 会话历史",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/agentgateway/runtime/artifacts",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:16906",
+      "purpose": "AI 产物（artifact）",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/agentgateway/feedback",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:18907",
+      "purpose": "AI 回答点赞/反馈",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/recommend/ai/quick_entries",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:1983",
+      "purpose": "AI 快捷入口列表。body {channel, platform, file_id?}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/recommend/ai/questions",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:21697",
+      "purpose": "AI 推荐问题",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/recommend/ai/upload_suggestions",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:13227",
+      "purpose": "AI 上传建议",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/aiasset/skillcategory/get",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:9080",
+      "purpose": "AI 技能分类",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/v6/aiasset/template/read",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:9504",
+      "purpose": "AI 模板读取。body 含 skill_category 或 general_category",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/v1/ai/copilot/conversations/",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:20863",
+      "purpose": "AI 回答另存为文档。headers x-ai-channel/x-ai-file-id/x-ai-scenario",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/v1/ai/operation/credentials",
+      "method": "GET",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/74.js:5741",
+      "purpose": "语音识别（ASR）凭据",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/promotion/advertise/right/token",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/116.js:105",
+      "purpose": "广告换权益：取权益 token。body {id}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/promotion/advertise/right/unlock",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/116.js:120",
+      "purpose": "广告换权益：解锁。body {token}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/promotion/advertise/lottery",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/116.js:71",
+      "purpose": "广告抽奖。body {ad_pos, token, activity_name, is_finish}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/promotion/voucher/token",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/116.js:134",
+      "purpose": "取优惠券/兑换 token",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/promotion/voucher/verify",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/116.js:89",
+      "purpose": "校验券。body {file_id, token}",
+      "evidence": "反编译实证"
+    },
+    {
+      "path": "/api/wenku/checkfilepayment",
+      "method": "POST",
+      "host": "docs.qq.com",
+      "source": "packages/miniapp-home/deps/116.js:147",
+      "purpose": "文库文档付费状态。body {doc_id}",
+      "evidence": "反编译实证"
+    }
+  ]
+}

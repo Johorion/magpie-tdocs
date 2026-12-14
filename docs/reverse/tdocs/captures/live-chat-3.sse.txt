@@ -1,0 +1,11 @@
+# chat-3 (step 6) 原始 SSE 帧（已脱敏）
+request: POST /api/v6/agentgateway/chat
+thread_id: (empty)
+prompt: 9.11 和 9.9 哪个大？只回答结论
+http_status: 200
+x-trace-id: b3be328862d2677f1f4a3bec54fb545e
+frames: 1
+event_types: []
+thread_id_returned: (none)
+
+{"retcode":11007,"msg":"非法请求"}

@@ -1,0 +1,11 @@
+# chat-2 (step 5) 原始 SSE 帧（已脱敏）
+request: POST /api/v6/agentgateway/chat
+thread_id: (empty)
+prompt: 我刚才问了你什么？只回答一句话
+http_status: 200
+x-trace-id: c13808f59effed921f5a5b5524c8c5b0
+frames: 1
+event_types: []
+thread_id_returned: (none)
+
+{"retcode":11007,"msg":"非法请求"}

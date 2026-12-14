@@ -1,0 +1,12 @@
+{
+  "request": {
+    "thread_id": "",
+    "xsrf": "a2fbcf84"
+  },
+  "status": 200,
+  "response": {
+    "retcode": 11007,
+    "msg": "非法请求"
+  },
+  "threadId": ""
+}

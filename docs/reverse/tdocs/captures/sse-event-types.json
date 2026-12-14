@@ -1,0 +1,268 @@
+{
+  "source": "packages/miniapp-home/deps/74.js",
+  "note": "客户端实际读取的事件与字段。事件名写在 SSE data JSON 的 type 字段；event: 行不被消费。服务端可能发送未列出的 type，客户端会忽略。",
+  "frameRules": {
+    "data": "JSON，必须含 string 字段 type，否则丢弃并记日志（74.js:15318-15328）",
+    "event": "可选的 SSE event: 行，客户端解析但不使用",
+    "id": "解析但不使用",
+    "retry": "解析但 onRetry 为空，不重连",
+    "comment": "以 ':' 开头的行为注释，忽略",
+    "multiLineData": "多行 data 用 \\n 拼接",
+    "bom": "首块剥 UTF-8 BOM",
+    "idleTimeoutMs": 60000,
+    "idleTimeoutError": "network timeout (no data for 60000ms)"
+  },
+  "events": [
+    {
+      "type": "RUN_STARTED",
+      "fields": [
+        "threadId"
+      ],
+      "clientAction": "写入 threadId$ 并 complete；缺失 threadId 记 error",
+      "evidence": "74.js:15445-15448"
+    },
+    {
+      "type": "RUN_FINISHED",
+      "fields": [],
+      "clientAction": "结束本次消费，状态回 ready",
+      "evidence": "74.js:14754-14756"
+    },
+    {
+      "type": "RUN_ERROR",
+      "fields": [
+        "message",
+        "code",
+        "retcode"
+      ],
+      "clientAction": "追加 error part 并结束；retcode 走 4399xx 映射",
+      "evidence": "74.js:15059-15125, 74.js:18505-18524, 74.js:18670-18745"
+    },
+    {
+      "type": "TEXT_MESSAGE_START",
+      "fields": [
+        "messageId",
+        "role?"
+      ],
+      "clientAction": "新建 text part；role=user 时忽略",
+      "evidence": "74.js:13790-13837"
+    },
+    {
+      "type": "TEXT_MESSAGE_CONTENT",
+      "fields": [
+        "messageId",
+        "delta"
+      ],
+      "clientAction": "追加文本",
+      "evidence": "74.js:13790-13837"
+    },
+    {
+      "type": "TEXT_MESSAGE_END",
+      "fields": [
+        "messageId"
+      ],
+      "clientAction": "结束 text part",
+      "evidence": "74.js:13790-13837"
+    },
+    {
+      "type": "TEXT_MESSAGE_CHUNK",
+      "fields": [
+        "messageId?",
+        "delta",
+        "role?"
+      ],
+      "clientAction": "合并式增量，追加文本",
+      "evidence": "74.js:13790-13837"
+    },
+    {
+      "type": "REASONING_START",
+      "fields": [
+        "messageId"
+      ],
+      "clientAction": "新建 reasoning part",
+      "evidence": "74.js:13745-13790"
+    },
+    {
+      "type": "REASONING_MESSAGE_START",
+      "fields": [
+        "messageId"
+      ],
+      "clientAction": "新建 reasoning part",
+      "evidence": "74.js:13745-13790"
+    },
+    {
+      "type": "REASONING_MESSAGE_CONTENT",
+      "fields": [
+        "messageId",
+        "delta"
+      ],
+      "clientAction": "追加思考文本",
+      "evidence": "74.js:13745-13790"
+    },
+    {
+      "type": "REASONING_MESSAGE_END",
+      "fields": [
+        "messageId"
+      ],
+      "clientAction": "结束 reasoning part",
+      "evidence": "74.js:13745-13790"
+    },
+    {
+      "type": "REASONING_MESSAGE_CHUNK",
+      "fields": [
+        "messageId?",
+        "delta"
+      ],
+      "clientAction": "合并式增量",
+      "evidence": "74.js:13745-13790"
+    },
+    {
+      "type": "REASONING_END",
+      "fields": [
+        "messageId"
+      ],
+      "clientAction": "结束 reasoning part",
+      "evidence": "74.js:13745-13790"
+    },
+    {
+      "type": "TOOL_CALL_START",
+      "fields": [
+        "toolCallId",
+        "toolCallName",
+        "parentMessageId?",
+        "toolDescription?"
+      ],
+      "clientAction": "新建 tool part {id,type:'function',function:{name,arguments,description?}}",
+      "evidence": "74.js:13837-13920"
+    },
+    {
+      "type": "TOOL_CALL_ARGS",
+      "fields": [
+        "toolCallId",
+        "delta"
+      ],
+      "clientAction": "累加 function.arguments",
+      "evidence": "74.js:13837-13920"
+    },
+    {
+      "type": "TOOL_CALL_END",
+      "fields": [
+        "toolCallId"
+      ],
+      "clientAction": "结束；若工具已注册且 isInStream，则立即执行（AskUserQuestion）",
+      "evidence": "74.js:13837-13920"
+    },
+    {
+      "type": "TOOL_CALL_CHUNK",
+      "fields": [
+        "toolCallId?",
+        "delta",
+        "toolCallName?",
+        "toolDescription?",
+        "parentMessageId?"
+      ],
+      "clientAction": "合并式增量",
+      "evidence": "74.js:13837-13920"
+    },
+    {
+      "type": "TOOL_CALL_RESULT",
+      "fields": [
+        "messageId",
+        "toolCallId",
+        "content"
+      ],
+      "clientAction": "给对应 tool part 填 result，并推入一条 role=tool 的消息",
+      "evidence": "74.js:14009-14016"
+    },
+    {
+      "type": "MESSAGES_SNAPSHOT",
+      "fields": [
+        "messages"
+      ],
+      "clientAction": "整体替换消息列表；history 回放也通过这个类型",
+      "evidence": "74.js:14002-14008, 74.js:15487-15492"
+    },
+    {
+      "type": "CUSTOM",
+      "fields": [
+        "name",
+        "value"
+      ],
+      "clientAction": "按 name 分发，见 customEvents",
+      "evidence": "74.js:13973-14031"
+    }
+  ],
+  "customEvents": [
+    {
+      "name": "docs-chatbox/trace-id",
+      "value": "string",
+      "clientAction": "把本轮 user 消息 id 替换为 traceId；用于消息信息与 feedback.message_id",
+      "evidence": "74.js:14709, 74.js:14745-14775"
+    },
+    {
+      "name": "ARTIFACTS",
+      "value": {
+        "artifacts": [
+          {
+            "file_id": "string",
+            "title": "string",
+            "url": "string",
+            "mime_type": "string",
+            "size": "number?",
+            "create_time_ms": "number?"
+          }
+        ]
+      },
+      "clientAction": "追加 artifacts part",
+      "evidence": "74.js:13924-13935, 74.js:14260-14272"
+    },
+    {
+      "name": "CREDITS",
+      "value": {
+        "points": "number|string?",
+        "points_display": "number|string?"
+      },
+      "clientAction": "追加 credits part（final，取 points_display ?? points）",
+      "evidence": "74.js:13937-13960"
+    },
+    {
+      "name": "CREDITS_UPDATE",
+      "value": {
+        "points_display": "number|string"
+      },
+      "clientAction": "更新 credits part（update，只认 points_display）",
+      "evidence": "74.js:13937-13960"
+    },
+    {
+      "name": "FEEDBACK",
+      "value": {
+        "feedback_type": "\"\"|like|dislike",
+        "feedback_reasons": "string[]?",
+        "feedback_comment": "string?"
+      },
+      "clientAction": "追加/替换 feedback part",
+      "evidence": "74.js:13962-13971, 74.js:14285-14295"
+    }
+  ],
+  "clientLocalEvents": [
+    {
+      "type": "CUSTOM",
+      "name": "docs-chatbox/trace-id",
+      "note": "由客户端根据响应头 X-Trace-Id 合成，不是服务端 SSE 帧",
+      "evidence": "74.js:15355-15370"
+    }
+  ],
+  "uiParts": [
+    "text",
+    "reasoning",
+    "tool",
+    "artifacts",
+    "credits",
+    "feedback",
+    "error",
+    "image",
+    "local_file",
+    "online_doc",
+    "template",
+    "reminder"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "measured": false,
+  "reason": "chat 全部返回 HTTP 200 + {\"retcode\":11007,\"msg\":\"非法请求\"}，未收到 RUN_STARTED.threadId，也没有 TEXT_MESSAGE_CONTENT，因此没有可取消的 run。11007 根因（TOK cookie 重复 + xsrf 不一致）已定位并给出修复方案，但用户不再配合扫码，未能复验。",
+  "attempt": {
+    "endpoint": "POST https://docs.qq.com/api/v6/agentgateway/chat?xsrf=<tok>",
+    "prompt": "写一篇 800 字的文章",
+    "cancelTrigger": "收到第一个 TEXT_MESSAGE_CONTENT 后立即 POST /api/v6/agentgateway/cancel {thread_id}",
+    "chatStatus": 200,
+    "chatContentType": "application/json",
+    "chatBody": {
+      "retcode": 11007,
+      "msg": "非法请求"
+    },
+    "cancelRequestsSent": 0
+  },
+  "notVerified": [
+    "cancel 的响应结构（retcode 0 判成功）",
+    "cancel 之后 SSE 是否立刻停止",
+    "cancel 之后 contentAfterCancel 是否恒为 0",
+    "cancel 是否需要与 readstream 配合"
+  ]
+}

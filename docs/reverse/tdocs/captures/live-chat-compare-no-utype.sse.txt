@@ -1,0 +1,11 @@
+# chat-compare-no-utype (step 10b) 原始 SSE 帧（已脱敏）
+request: POST /api/v6/agentgateway/chat
+thread_id: (empty)
+prompt: 只回复两个字：收到
+http_status: 200
+x-trace-id: 82fbed6d3f31941b6548971d5368e868
+frames: 1
+event_types: []
+thread_id_returned: (none)
+
+{"retcode":11007,"msg":"非法请求"}

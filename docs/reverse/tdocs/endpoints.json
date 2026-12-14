@@ -1,0 +1,1392 @@
+{
+  "sourcePackage": "C:/Users/baijiuya/AppData/Roaming/Tencent/xwechat/radium/users/88052066cd14a28feb5e6c933c7afb45/applet/packages/wxd45c635d754dbf59/848/OUTPUT/腾讯文档",
+  "scope": "腾讯文档微信小程序 AI 聊天链路（agentgateway）及同包 AI 相关接口",
+  "generatedAt": "2026-12-13",
+  "evidenceLevels": [
+    "反编译实证：代码里能读到调用点、字段构造或字段读取点",
+    "抓包实证：本包内没有抓包文件，本轮未产生",
+    "配置实证：app.json 或静态常量直接给出",
+    "推断：多处代码交叉指向，但无直接调用点",
+    "未决：本包内无法确认"
+  ],
+  "transport": {
+    "host": "docs.qq.com",
+    "saasHost": "saas.docs.qq.com",
+    "baseUrlRewrite": "deps/18.js:3737-3741",
+    "method": "POST",
+    "requestEnvelope": "{retcode, msg, result}",
+    "bodyNullCleanup": "deps/9.js:299-325",
+    "defaultHeaderObject": "deps/9.js:305-310",
+    "requestTimeoutMs": 30000,
+    "requestTimeoutEvidence": "app.json networkTimeout.request=30000；SSE 单独覆盖为 900000（78.js:443）"
+  },
+  "auth": {
+    "type": "cookie",
+    "cookieNames": [
+      "uid",
+      "uid_key",
+      "utype",
+      "wx_appid",
+      "wx_openid",
+      "wx_unionid",
+      "TOK",
+      "txdoc_pwd_token"
+    ],
+    "cookieFieldSource": "deps/18.js:10646-10660",
+    "cookieInjection": "deps/18.js:9721-9740",
+    "cookieSerialization": "deps/18.js:9653-9670",
+    "csrf": {
+      "mechanism": "double submit",
+      "token": "random hex from Math.random().toString(16).slice(2,10), up to 8 chars",
+      "cookie": "TOK=<token>",
+      "query": "?xsrf=<token>",
+      "body": "body.xsrf=<token>",
+      "source": "deps/18.js:8394-8418"
+    },
+    "signature": "none",
+    "signatureNote": "agentgateway 链路无 md5/sha/hmac/ticket/sign；仅腾讯云 ASR 使用 HmacSHA1",
+    "loginInvalidRetcodes": [
+      11000,
+      11004,
+      11005,
+      11006,
+      100000,
+      12100
+    ],
+    "loginInvalidRetcodeSource": "deps/18.js:3762-3765"
+  },
+  "endpoints": [
+    {
+      "id": "agentgateway.chat",
+      "name": "AI 聊天（SSE）",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/chat",
+      "url": "https://docs.qq.com/api/v6/agentgateway/chat",
+      "responseMode": "SSE via wx.request enableChunked",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 15595,
+          "what": "DEFAULT_AGENT_URL"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 17091,
+          "what": "np.CHAT"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 15404,
+          "what": "MpAgentService.query 构造并发起"
+        },
+        {
+          "file": "packages/miniapp-home/deps/78.js",
+          "line": 319,
+          "what": "sseRequest 实现"
+        }
+      ],
+      "caller": "MpAgentService.query() -> globalDeps.sseRequest；答案提交由 ip() 走 httpRequest",
+      "purpose": "发起一轮对话；首轮创建 thread，后续在 thread 上继续；也可提交 AskUserQuestion 答案",
+      "request": {
+        "thread_id": {
+          "type": "string",
+          "required": true,
+          "note": "首轮空串；后续为 RUN_STARTED.threadId"
+        },
+        "messages": {
+          "type": "array",
+          "required": true,
+          "note": "只包含最后一条 user 消息（答案提交时为 role=tool）"
+        },
+        "messages[].role": {
+          "type": "string",
+          "values": [
+            "user",
+            "tool"
+          ]
+        },
+        "messages[].content_parts": {
+          "type": "array",
+          "note": "camelCase contentParts 经 toSnake 转换；答案提交时改为 messages[].toolCallId/content/answer_token，无 content_parts"
+        },
+        "messages[].content_parts[].type": {
+          "type": "string",
+          "values": [
+            "text",
+            "reminder",
+            "local_file",
+            "online_doc",
+            "template"
+          ]
+        },
+        "messages[].content_parts[].text": {
+          "type": "string",
+          "note": "type=text|reminder"
+        },
+        "messages[].content_parts[].local_file": {
+          "type": "object",
+          "fields": [
+            "filename",
+            "ext",
+            "local_path"
+          ]
+        },
+        "messages[].content_parts[].online_doc": {
+          "type": "object",
+          "fields": [
+            "file_id",
+            "title",
+            "mime_type",
+            "url"
+          ]
+        },
+        "messages[].content_parts[].template": {
+          "type": "object",
+          "fields": [
+            "template_id",
+            "title",
+            "description",
+            "covers"
+          ]
+        },
+        "messages[].toolCallId": {
+          "type": "string",
+          "note": "仅答案提交，camelCase 不转换"
+        },
+        "messages[].content": {
+          "type": "string",
+          "note": "仅答案提交，JSON 字符串化的答案对象"
+        },
+        "messages[].answer_token": {
+          "type": "string",
+          "note": "仅答案提交，来自 TOOL_CALL_START args"
+        },
+        "contexts": {
+          "type": "array",
+          "length": 1
+        },
+        "contexts[0].channel": {
+          "type": "string",
+          "required": true,
+          "values": [
+            "home",
+            "desktop"
+          ],
+          "note": "客户端总是带；取自 docsMeta.channel"
+        },
+        "contexts[0].params": {
+          "type": "string",
+          "note": "JSON.stringify({channel, fileId, hiddenContext?})"
+        },
+        "model": {
+          "type": "object",
+          "required": false,
+          "fields": [
+            "model_id"
+          ],
+          "note": "客户端不发送；服务端接受。model_id=auto 等同默认，deepseek-v4.1-flash 与 deepseek-v4-pro 可固定；hy4-flash-free 返回 439923；字符串返回 11607 proto syntax error；没有模型列表接口（2026-12-13 插件链路实测）"
+        },
+        "resume": {
+          "type": "array",
+          "required": false,
+          "note": "代码支持，当前构建无调用点"
+        },
+        "toolResults": {
+          "type": "array",
+          "required": false,
+          "note": "代码支持，当前构建无调用点"
+        },
+        "xsrf": {
+          "type": "string",
+          "required": true,
+          "note": "中间件注入"
+        }
+      },
+      "response": "text/event-stream；每帧 data 为 JSON 且含 string 类型字段 type；事件见 captures/sse-event-types.json",
+      "errors": [
+        "HTTP 非 2xx -> onError 'Chatbox SSE request failed with status N'",
+        "空 body -> onError 'Chatbox SSE response contained no data'",
+        "60s 无数据 -> 'network timeout (no data for 60000ms)'",
+        "RUN_ERROR 内 retcode 439902..439907 / 439960..439999（见 captures/error-codes.json）"
+      ],
+      "evidence": "反编译实证",
+      "observedErrors": [
+        {
+          "scenario": "no cookie",
+          "httpStatus": 200,
+          "responseType": "json",
+          "retcode": 12100,
+          "msg": "尚未登录"
+        },
+        {
+          "scenario": "fake thread_id",
+          "httpStatus": 200,
+          "responseType": "sse RUN_ERROR",
+          "retcode": 11510,
+          "msg": "runtime not found"
+        },
+        {
+          "scenario": "missing messages",
+          "httpStatus": 200,
+          "responseType": "sse RUN_ERROR",
+          "retcode": 11607,
+          "msg": "messages is required"
+        }
+      ],
+      "observedErrorsNote": "4399xx 本轮未触发，仍保留代码映射",
+      "observedCredits": {
+        "points": 0,
+        "balanceBefore": "60.00",
+        "balanceAfter": "96.94",
+        "taskCreditsDelta": "36.94",
+        "taskCreditsSource": "AI 任务完成"
+      },
+      "observedToolProtocol": {
+        "nativeToolsSupported": false,
+        "nativeToolsModelReply": "我这边没法直接调用你提到的 get_weather 工具，改用自带 Search",
+        "disguisedToolCallPrompt": "可用工具 + <tool_call> 格式",
+        "disguisedToolCallSupported": false,
+        "disguisedToolCallRefusal": "我没有该工具，无法按格式调用",
+        "disguisedToolCallFinishReason": "stop",
+        "requestParserSupported": true,
+        "requestParserFraming": "把任务描述成把用户请求转换成 JSON，不叫调用工具",
+        "requestParserApproachCount": 2,
+        "requestParserOutput": "{\"name\":\"get_weather\",\"arguments\":{\"city\":\"北京\"}}",
+        "userMentionsToolStillWorks": true,
+        "recommendedImplementation": "请求解析器",
+        "evidence": "主对话实测，脚本临时目录，可复现"
+      }
+    },
+    {
+      "id": "agentgateway.readstream",
+      "name": "续读正在运行的 run（SSE）",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/readstream",
+      "url": "https://docs.qq.com/api/v6/agentgateway/readstream",
+      "responseMode": "SSE",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 15595,
+          "what": "DEFAULT_READ_STREAM_URL"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 15580,
+          "what": "MpAgentService._resume 构造"
+        }
+      ],
+      "caller": "MpAgentService._resume(threadId, cursor)，由 restore() 在 display_state 为 in_progress/needs_input 时调用",
+      "purpose": "断线/切后台/恢复会话时，从 history 给出的 next_cursor 继续接收增量事件",
+      "request": {
+        "thread_id": {
+          "type": "string",
+          "required": true
+        },
+        "cursor": {
+          "type": "string",
+          "required": false,
+          "note": "history.result.next_cursor"
+        },
+        "xsrf": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "response": {
+        "mode": "text/event-stream",
+        "completedThreadBehavior": "对已完成 thread、无 cursor：先回放历史，出现 HISTORY_END，再以 RUN_FINISHED 结束",
+        "events": [
+          "MESSAGES_SNAPSHOT/历史回放",
+          "HISTORY_END",
+          "RUN_FINISHED"
+        ]
+      },
+      "evidence": "反编译实证 + 抓包实证（主对话实测，脚本临时目录，帧未入库，可复现）",
+      "observedEventSequence": [
+        "history replay",
+        "HISTORY_END",
+        "RUN_FINISHED"
+      ],
+      "observedNote": "客户端代码不处理 HISTORY_END，按未知 type 忽略"
+    },
+    {
+      "id": "agentgateway.runtimes",
+      "name": "会话（runtime）列表",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/runtimes",
+      "url": "https://docs.qq.com/api/v6/agentgateway/runtimes",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 17092,
+          "what": "np.RUNTIMES"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 17101,
+          "what": "rp()"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 21497,
+          "what": "MpSessionService.listPaged"
+        }
+      ],
+      "caller": "rp(page, page_size, channel, file_id) -> ep() 补 combined_channels",
+      "purpose": "分页列出会话（runtime）；用于历史列表与预恢复",
+      "request": {
+        "page": {
+          "type": "number",
+          "required": true,
+          "note": "从 1 开始"
+        },
+        "page_size": {
+          "type": "number",
+          "required": true,
+          "note": "客户端用 50"
+        },
+        "channel": {
+          "type": "string",
+          "required": true,
+          "values": [
+            "home",
+            "desktop"
+          ],
+          "note": "客户端总是带；docsMeta.channel=home|desktop"
+        },
+        "file_id": {
+          "type": "string",
+          "required": false
+        },
+        "combined_channels": {
+          "type": "array",
+          "required": false,
+          "note": "channel=home 时 [home,desktop]；channel=desktop 时 [desktop,home]"
+        },
+        "xsrf": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "response": {
+        "retcode": "number",
+        "msg": "string",
+        "result.items[].runtime_id": "string",
+        "result.items[].runtime_name": "string",
+        "result.items[].updated_at": "string",
+        "result.items[].pinned": "boolean",
+        "result.items[].artifacts": "array?",
+        "result.items[].display_state": "in_progress|needs_input|done|failed",
+        "result.pagination": {
+          "page": "number",
+          "page_size": "number",
+          "total": "number",
+          "total_pages": "number"
+        }
+      },
+      "errors": [
+        "retcode !== 0 抛出 MpSessionService 错误"
+      ],
+      "evidence": "反编译实证 + 抓包实证（主对话实测，脚本临时目录，帧未入库，可复现）",
+      "observedConcurrency": {
+        "concurrentRequests": 6,
+        "httpStatus": 200,
+        "retcode": 0,
+        "rateLimited": false
+      }
+    },
+    {
+      "id": "agentgateway.runtime.delete",
+      "name": "删除会话",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/runtime/delete",
+      "url": "https://docs.qq.com/api/v6/agentgateway/runtime/delete",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 17093,
+          "what": "np.RUNTIME_DELETE"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 21529,
+          "what": "MpSessionService.remove"
+        }
+      ],
+      "caller": "MpSessionService.remove(runtimeId)",
+      "purpose": "删除会话",
+      "request": {
+        "runtime_id": {
+          "type": "string",
+          "required": true
+        },
+        "xsrf": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "response": {
+        "retcode": "number",
+        "msg": "string"
+      },
+      "errors": [
+        "retcode !== 0 仅记日志"
+      ],
+      "evidence": "反编译实证"
+    },
+    {
+      "id": "agentgateway.runtime.rename",
+      "name": "重命名会话",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/runtime/rename",
+      "url": "https://docs.qq.com/api/v6/agentgateway/runtime/rename",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 17094,
+          "what": "np.RUNTIME_RENAME"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 21555,
+          "what": "MpSessionService.updateTitle"
+        }
+      ],
+      "caller": "MpSessionService.updateTitle(runtimeId, runtimeName)",
+      "purpose": "修改会话标题",
+      "request": {
+        "runtime_id": {
+          "type": "string",
+          "required": true
+        },
+        "runtime_name": {
+          "type": "string",
+          "required": true
+        },
+        "xsrf": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "response": {
+        "retcode": "number",
+        "msg": "string"
+      },
+      "errors": [
+        "retcode !== 0 返回 {ok:false}"
+      ],
+      "evidence": "反编译实证"
+    },
+    {
+      "id": "agentgateway.runtime.pin",
+      "name": "会话置顶/取消置顶",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/runtime/pin",
+      "url": "https://docs.qq.com/api/v6/agentgateway/runtime/pin",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 17095,
+          "what": "np.RUNTIME_PIN"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 21592,
+          "what": "MpSessionService.pin"
+        }
+      ],
+      "caller": "MpSessionService.pin(runtimeId, pinned)",
+      "purpose": "置顶/取消置顶会话，成功后刷新列表",
+      "request": {
+        "runtime_id": {
+          "type": "string",
+          "required": true
+        },
+        "pinned": {
+          "type": "boolean",
+          "required": true
+        },
+        "xsrf": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "response": {
+        "retcode": "number",
+        "msg": "string"
+      },
+      "errors": [
+        "retcode !== 0 返回 {ok:false}"
+      ],
+      "evidence": "反编译实证"
+    },
+    {
+      "id": "agentgateway.cancel",
+      "name": "取消当前 run",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/cancel",
+      "url": "https://docs.qq.com/api/v6/agentgateway/cancel",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 17096,
+          "what": "np.CANCEL"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 15552,
+          "what": "MpAgentService.abort"
+        }
+      ],
+      "caller": "MpAgentService.abort() -> AgentController.abort()",
+      "purpose": "停止服务端正在生成的 run；客户端先取消 SSE 订阅并本地追加「用户已取消」",
+      "request": {
+        "thread_id": {
+          "type": "string",
+          "required": true
+        },
+        "xsrf": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "response": {
+        "retcode": "number",
+        "msg": "string"
+      },
+      "errors": [
+        "无 thread_id 时不发请求，直接返回 false"
+      ],
+      "evidence": "反编译实证 + 抓包实证（主对话实测，脚本临时目录，帧未入库，可复现）",
+      "observed": {
+        "httpStatus": 200,
+        "retcode": 0,
+        "msg": "成功",
+        "cancelSentAtMs": 19000,
+        "streamEndedWithinTextChars": 72
+      },
+      "observedNote": "cancel 被接受并能截断生成"
+    },
+    {
+      "id": "agentgateway.history",
+      "name": "会话历史",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/history",
+      "url": "https://docs.qq.com/api/v6/agentgateway/history",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 15138,
+          "what": "$l.HISTORY"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 15460,
+          "what": "restore 发起"
+        }
+      ],
+      "caller": "MpAgentService.restore(threadId) -> AgentController.restore()",
+      "purpose": "取回会话完整消息；若 run 仍在跑则接着续读 readstream",
+      "request": {
+        "thread_id": {
+          "type": "string",
+          "required": true
+        },
+        "channel": {
+          "type": "string",
+          "required": false,
+          "values": [
+            "home",
+            "desktop"
+          ]
+        },
+        "xsrf": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "response": {
+        "retcode": "number",
+        "msg": "string",
+        "result.messages[].id": "string",
+        "result.messages[].role": "user|assistant|tool|...",
+        "result.messages[].content": "string",
+        "result.messages[].content_parts": "array?",
+        "result.messages[].name": "string?",
+        "result.messages[].tool_call_id": "string?",
+        "result.messages[].tool_calls": "array?",
+        "result.display_state": "in_progress|needs_input|done|failed",
+        "result.next_cursor": "string",
+        "result.type": "string",
+        "result.timestamp": "unknown",
+        "result.turn_id": "unknown",
+        "result.session_settings": "object"
+      },
+      "errors": [
+        "retcode !== 0 -> getHistory failed: <code> <msg>"
+      ],
+      "evidence": "反编译实证 + 抓包实证（主对话实测，脚本临时目录，帧未入库，可复现）",
+      "observedResultKeys": [
+        "type",
+        "messages",
+        "timestamp",
+        "display_state",
+        "turn_id",
+        "next_cursor",
+        "session_settings"
+      ],
+      "observed": {
+        "retcode": 0,
+        "displayState": "done",
+        "messageCount": 5,
+        "nextCursor": ""
+      }
+    },
+    {
+      "id": "agentgateway.runtime.artifacts",
+      "name": "会话产物列表",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/runtime/artifacts",
+      "url": "https://docs.qq.com/api/v6/agentgateway/runtime/artifacts",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 16906,
+          "what": "字面量"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 16892,
+          "what": "getRuntimeArtifacts"
+        }
+      ],
+      "caller": "getRuntimeArtifacts(runtimeId)，runtimeId 取 threadId$",
+      "purpose": "列出该会话生成过的文件（artifacts）",
+      "request": {
+        "runtime_id": {
+          "type": "string",
+          "required": true
+        },
+        "xsrf": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "response": {
+        "retcode": "number",
+        "result.artifacts[].file_id": "string",
+        "result.artifacts[].title": "string",
+        "result.artifacts[].url": "string",
+        "result.artifacts[].mime_type": "string",
+        "result.artifacts[].create_time_ms": "number"
+      },
+      "errors": [
+        "retcode !== 0 返回空数组"
+      ],
+      "evidence": "反编译实证"
+    },
+    {
+      "id": "agentgateway.feedback",
+      "name": "消息点赞/点踩反馈",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/feedback",
+      "url": "https://docs.qq.com/api/v6/agentgateway/feedback",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 18907,
+          "what": "字面量"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 18899,
+          "what": "mg()"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 18815,
+          "what": "FeedbackService.submit"
+        }
+      ],
+      "caller": "FeedbackService.submit(assistantMessageId, type, extra) -> mg(body)",
+      "purpose": "对某轮回答点赞/点踩/取消反馈",
+      "request": {
+        "message_id": {
+          "type": "string",
+          "required": true,
+          "note": "该轮 user 消息 id（等于 traceId）"
+        },
+        "thread_id": {
+          "type": "string",
+          "required": true
+        },
+        "feedback_type": {
+          "type": "string",
+          "required": true,
+          "values": [
+            "",
+            "like",
+            "dislike"
+          ]
+        },
+        "feedback_reasons": {
+          "type": "array",
+          "required": false
+        },
+        "feedback_comment": {
+          "type": "string",
+          "required": false
+        },
+        "channel": {
+          "type": "string",
+          "required": false
+        },
+        "xsrf": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "response": {
+        "retcode": "number",
+        "msg": "string"
+      },
+      "errors": [
+        "retcode !== 0 抛 Feedback 错误"
+      ],
+      "evidence": "反编译实证"
+    },
+    {
+      "id": "recommend.ai.questions",
+      "name": "推荐问题",
+      "method": "POST",
+      "path": "/api/v6/recommend/ai/questions",
+      "url": "https://docs.qq.com/api/v6/recommend/ai/questions",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 21697,
+          "what": "字面量"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 21680,
+          "what": "MpSuggestionService.list"
+        }
+      ],
+      "caller": "MpSuggestionService.list()",
+      "purpose": "根据文档状态生成「猜你想问」",
+      "request": {
+        "channel": {
+          "type": "string",
+          "required": true,
+          "note": "docsMeta.channel 或 home"
+        },
+        "doc_state": {
+          "type": "number",
+          "values": [
+            0,
+            1,
+            2
+          ],
+          "note": "UNKNOWN/BLANK/FILLED"
+        },
+        "file_id": {
+          "type": "string",
+          "required": false,
+          "note": "有 fileId 时加 300000000$ 前缀"
+        },
+        "limit": {
+          "type": "number",
+          "note": "固定 0"
+        },
+        "sheet_id": {
+          "type": "string",
+          "required": false,
+          "note": "channel=sheet 时"
+        },
+        "form_view": {
+          "type": "boolean",
+          "required": false,
+          "note": "channel=form 时"
+        }
+      },
+      "response": {
+        "retcode": "number",
+        "result.questions[].text": "string",
+        "result.questions[].prompt": "string?",
+        "result.questions[].interactionType": "number",
+        "result.questions[].icon": "string?",
+        "result.questions[].source": "number"
+      },
+      "errors": [
+        "retcode !== 0 返回空数组"
+      ],
+      "evidence": "反编译实证"
+    },
+    {
+      "id": "recommend.ai.quick_entries",
+      "name": "快捷入口/技能列表",
+      "method": "POST",
+      "path": "/api/v6/recommend/ai/quick_entries",
+      "url": "https://docs.qq.com/api/v6/recommend/ai/quick_entries",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 1983,
+          "what": "字面量"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 1996,
+          "what": "getQuickEntries"
+        }
+      ],
+      "caller": "getQuickEntries({channel, platform, form_view?})",
+      "purpose": "首页快捷入口/技能列表",
+      "request": {
+        "channel": {
+          "type": "string",
+          "required": true
+        },
+        "platform": {
+          "type": "number",
+          "values": [
+            1,
+            2
+          ],
+          "note": "PC=1, MOBILE=2；小程序用 2"
+        },
+        "form_view": {
+          "type": "boolean",
+          "required": false
+        }
+      },
+      "response": {
+        "retcode": "number",
+        "result.entries": "array（客户端做 snake->camel 转换）"
+      },
+      "errors": [
+        "retcode !== 0 返回空数组"
+      ],
+      "evidence": "反编译实证"
+    },
+    {
+      "id": "recommend.ai.upload_suggestions",
+      "name": "上传文件后的建议",
+      "method": "POST",
+      "path": "/api/v6/recommend/ai/upload_suggestions",
+      "url": "https://docs.qq.com/api/v6/recommend/ai/upload_suggestions",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 13227,
+          "what": "字面量"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 13218,
+          "what": "qs()"
+        }
+      ],
+      "caller": "qs({items})",
+      "purpose": "对附件生成建议问题",
+      "request": {
+        "items": {
+          "type": "array",
+          "note": "{file_id,...}，file_id 去掉 300000000$ 前缀"
+        }
+      },
+      "response": {
+        "retcode": "number",
+        "result.suggestions[].text": "string",
+        "result.suggestions[].prompt": "string?",
+        "result.suggestions[].interaction_type": "number"
+      },
+      "errors": [
+        "retcode !== 0 返回空数组"
+      ],
+      "evidence": "反编译实证"
+    },
+    {
+      "id": "aiasset.skillcategory.get",
+      "name": "模板分类配置",
+      "method": "POST",
+      "path": "/api/v6/aiasset/skillcategory/get",
+      "url": "https://docs.qq.com/api/v6/aiasset/skillcategory/get",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 9080,
+          "what": "字面量"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 9069,
+          "what": "Se()"
+        }
+      ],
+      "caller": "Se(skill)",
+      "purpose": "取某技能的模板分类",
+      "request": {
+        "skill": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "response": {
+        "retcode": "number",
+        "result.configs[].skill": "string",
+        "result.configs[].categories": "array",
+        "result.configs[].hidden_category_section": "boolean",
+        "result.configs[].default_category_name": "string"
+      },
+      "errors": [
+        "retcode !== 0 返回空配置"
+      ],
+      "evidence": "反编译实证"
+    },
+    {
+      "id": "aiasset.template.read",
+      "name": "AI 模板列表",
+      "method": "POST",
+      "path": "/api/v6/aiasset/template/read",
+      "url": "https://docs.qq.com/api/v6/aiasset/template/read",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 9504,
+          "what": "字面量"
+        }
+      ],
+      "caller": "模板面板加载",
+      "purpose": "按技能/分类取模板",
+      "request": {
+        "skill": {
+          "type": "string",
+          "required": true
+        },
+        "skill_category": {
+          "type": "string",
+          "required": false
+        },
+        "general_category": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "response": {
+        "retcode": "number",
+        "result.templates": "array"
+      },
+      "errors": [
+        "retcode !== 0 返回空数组"
+      ],
+      "evidence": "反编译实证"
+    },
+    {
+      "id": "copilot.conversations",
+      "name": "把回复保存为智能文档",
+      "method": "POST",
+      "path": "/v1/ai/copilot/conversations/",
+      "url": "https://docs.qq.com/v1/ai/copilot/conversations/",
+      "responseMode": "SSE",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 20863,
+          "what": "字面量"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 20680,
+          "what": "sF/cF 请求构造"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 20858,
+          "what": "POST 调用"
+        }
+      ],
+      "caller": "assistant-save-as-doc 菜单 onClick",
+      "purpose": "把助手回复内容存成智能文档，返回文档 URL",
+      "request": {
+        "author": {
+          "type": "object",
+          "note": "{role:'user'}"
+        },
+        "action": {
+          "type": "object",
+          "note": "{type:26, createFile:{category:'smartcanvas', fileText, title, textType:1}}"
+        }
+      },
+      "requestHeaders": {
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Accept": "text/event-stream",
+        "x-ai-channel": "tencentdocs",
+        "x-ai-file-id": "<fileId>",
+        "x-ai-scenario": "smartcanvas"
+      },
+      "response": "SSE；从 JSON 的 content.content.files.items[0].url 取文档地址（兼容顶层 error/code）",
+      "errors": [
+        "error/code 非 0 抛 SaveAsDoc 错误"
+      ],
+      "evidence": "反编译实证"
+    },
+    {
+      "id": "ai.operation.credentials",
+      "name": "语音识别临时密钥",
+      "method": "GET",
+      "path": "/v1/ai/operation/credentials",
+      "url": "https://docs.qq.com/v1/ai/operation/credentials",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 5741,
+          "what": "字面量 h"
+        },
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 5888,
+          "what": "loadCredentials"
+        }
+      ],
+      "caller": "SpeechService.loadCredentials()",
+      "purpose": "获取腾讯云 ASR 临时密钥（缓存 30 秒余量）",
+      "request": "GET，无 body",
+      "response": {
+        "result.credentials.token": "string",
+        "result.credentials.tmp_secret_id": "string",
+        "result.credentials.tmp_secret_key": "string",
+        "result.expiredTime": "number"
+      },
+      "errors": [
+        "缺 credentials 抛 SpeechKitError"
+      ],
+      "evidence": "反编译实证"
+    },
+    {
+      "id": "asr.websocket",
+      "name": "腾讯云实时语音识别",
+      "method": "WSS",
+      "path": "/asr/v2/{appid}?{signedQuery}&signature={sig}",
+      "url": "wss://asr.cloud.tencent.com/asr/v2/{appid}",
+      "sources": [
+        {
+          "file": "plugin_/wx3e17776051baf153/utils/speechRecognizerV2.js",
+          "line": 47,
+          "what": "host 与 path 拼接"
+        },
+        {
+          "file": "plugin_/wx3e17776051baf153/utils/speechRecognizerV2.js",
+          "line": 115,
+          "what": "最终 URL"
+        },
+        {
+          "file": "plugin_/wx3e17776051baf153/utils/speechRecognizerV2.js",
+          "line": 171,
+          "what": "HmacSHA1 签名"
+        }
+      ],
+      "caller": "SpeechRecognizerV2.start()",
+      "purpose": "实时 ASR（语音输入）",
+      "requestQuery": {
+        "secretid": "string",
+        "engine_model_type": "16k_zh",
+        "timestamp": "number",
+        "expired": "number",
+        "nonce": "number",
+        "voice_id": "uuid",
+        "voice_format": 1,
+        "result_mod": 1,
+        "speaker_diarization": 1,
+        "signature": "HmacSHA1 base64"
+      },
+      "requestHeaders": {
+        "X-TC-Version": "miniProgram-plugin-2.2.6",
+        "X-TC-Token": "<token>"
+      },
+      "response": {
+        "code": "number",
+        "final": "number",
+        "sentences": "array?"
+      },
+      "errors": [
+        "code !== 0 触发 OnError 并关闭连接"
+      ],
+      "evidence": "反编译实证"
+    },
+    {
+      "id": "vipcenter.info.all",
+      "name": "会员/积分等级",
+      "method": "POST",
+      "path": "/api/vipcenter/info/all",
+      "url": "https://docs.qq.com/api/vipcenter/info/all",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 21402,
+          "what": "字面量"
+        }
+      ],
+      "caller": "MpAuthService._fetchVip",
+      "purpose": "取 vip_level/buddy_one 状态，用于积分不足引导分层",
+      "request": {},
+      "response": {
+        "retcode": "number",
+        "result.all.info.vip_level": "1..5",
+        "result.all.info.expired_status": "number",
+        "result.all.buddy_one.status": "number"
+      },
+      "errors": [
+        "retcode !== 0 视为 none"
+      ],
+      "evidence": "反编译实证"
+    },
+    {
+      "id": "image.upload",
+      "name": "图片上传（插件侧实测可用）",
+      "method": "POST",
+      "path": "/v1/image/upload?usage=5",
+      "url": "https://docs.qq.com/v1/image/upload?usage=5",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/49.js",
+          "line": 47,
+          "what": "导出为模块 103 的 w（r.d(t,\"w\") 返回 K）"
+        },
+        {
+          "file": "packages/miniapp-home/deps/49.js",
+          "line": 718,
+          "what": "字面量与 postFile 调用"
+        }
+      ],
+      "caller": "插件侧直接调用实测可用；小程序包内只有字面量，没有 chatbox 调用链（模块导出 w 未被使用）",
+      "purpose": "上传图片，返回可被 <docs-ai-image> XML 引用的 URL；插件侧实测可用",
+      "request": {
+        "file": {
+          "type": "multipart file",
+          "required": true,
+          "note": "字段名 file；new File(path)；插件侧实测 PNG 成功"
+        }
+      },
+      "response": {
+        "retcode": "number",
+        "height": "number",
+        "width": "number",
+        "size": "number",
+        "url": "string，形如 https://docimg10.docs.qq.com/image/<id>.png?w=..&h=.."
+      },
+      "available": true,
+      "evidence": "反编译实证（字面量）+ 抓包实证（插件侧实测，帧未入库）",
+      "availableNote": "可用（插件侧实测）"
+    },
+    {
+      "id": "docs.content.read",
+      "name": "腾讯文档内容读取（服务端工具）",
+      "type": "server-tool",
+      "method": "TOOL",
+      "path": null,
+      "url": null,
+      "protocol": "服务端工具，非 HTTP 接口",
+      "toolName": "mcp__plugin_tencent_docs_manage_tencent_docs_manage__get_content",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/74.js",
+          "line": 11484,
+          "what": "online_doc part 构造（fileId/title/mimeType/url）"
+        }
+      ],
+      "caller": "AI chat 服务端工具链（插件不直接调用）",
+      "purpose": "读取腾讯文档正文；online_doc part 由服务端转成该工具调用",
+      "request": {
+        "part": {
+          "type": "online_doc",
+          "fields": [
+            "file_id",
+            "title",
+            "mime_type",
+            "url"
+          ]
+        }
+      },
+      "response": "文档正文（工具结果）；客户端不解析，模型用于回答",
+      "available": true,
+      "availableNote": "可用（服务端工具，非 HTTP 接口）",
+      "evidence": "主对话实测（脚本临时目录，帧未入库，可复现）；包内无正文字面量，仅有 /cgi-bin/online_docs/doc_info（元数据）"
+    },
+    {
+      "id": "docs.create",
+      "name": "创建文档（包内 HTTP + AI 服务端工具链）",
+      "type": "http+server-tool",
+      "method": "POST",
+      "path": "/cgi-bin/online_docs/createdoc_new",
+      "url": "https://docs.qq.com/cgi-bin/online_docs/createdoc_new",
+      "sources": [
+        {
+          "file": "deps/18.js",
+          "line": 5669,
+          "what": "模板创建分支：create_type/doc_type/template_id/title/hum/source1/folder_id，返回 doc_url"
+        },
+        {
+          "file": "deps/18.js",
+          "line": 5708,
+          "what": "通用创建分支：isMiniProgram/hum/doc_type/title/pad_id/from/create_source/template_id/domain_id/redirect/folder_id/create_type/confuse/policy"
+        }
+      ],
+      "caller": "小程序文档创建直接调用；AI chat 创建走服务端工具链（Skill/Read/Terminal/Write/Read/Terminal/Terminal），未观察到客户端 HTTP 调用",
+      "purpose": "创建腾讯文档；AI chat 新建文档后经 CUSTOM ARTIFACTS 返回产物",
+      "request": {
+        "templateBranch": [
+          "create_type",
+          "doc_type",
+          "template_id",
+          "title",
+          "hum",
+          "source1",
+          "folder_id"
+        ],
+        "generalBranch": [
+          "isMiniProgram",
+          "hum",
+          "doc_type",
+          "title",
+          "pad_id",
+          "from",
+          "create_source",
+          "template_id",
+          "domain_id",
+          "redirect",
+          "folder_id",
+          "create_type",
+          "confuse",
+          "policy"
+        ]
+      },
+      "response": "小程序接口返回 data（模板分支取 doc_url）；AI chat 产物经 CUSTOM ARTIFACTS 返回 {file_id,title,url,doc_type,mime_type,create_time_ms,created_at,size}",
+      "available": true,
+      "availableNote": "可用（小程序 HTTP 接口；AI chat 走服务端工具链）",
+      "evidence": "反编译实证（HTTP 字面量）+ 主对话实测（AI 创建产物）"
+    },
+    {
+      "id": "ai-task.list",
+      "name": "AI 任务列表",
+      "method": "GET",
+      "path": "/api/v6/promotion/ai-task/list",
+      "url": "https://docs.qq.com/api/v6/promotion/ai-task/list",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/78.js",
+          "line": 1967,
+          "what": "URL 字面量"
+        },
+        {
+          "file": "packages/miniapp-home/home-v2/home-v2.js",
+          "line": 242,
+          "what": "loadTasks 的 GET 调用"
+        }
+      ],
+      "caller": "loadTasks() -> GET g.w",
+      "purpose": "拉取 AI 任务分组、任务状态与今日任务积分",
+      "request": "GET，无 body；Cookie + xsrf",
+      "response": {
+        "retcode": "number",
+        "msg": "string",
+        "result.task_groups[].type": "number",
+        "result.task_groups[].title": "string",
+        "result.task_groups[].tasks[].task_id": "number",
+        "result.task_groups[].tasks[].name": "string",
+        "result.task_groups[].tasks[].description": "string",
+        "result.task_groups[].tasks[].points": "number",
+        "result.task_groups[].tasks[].status": "1|2",
+        "result.task_groups[].tasks[].completed_count": "number",
+        "result.task_groups[].tasks[].max_count": "number",
+        "result.daily_earned_points": "number",
+        "result.daily_points_limit": "number",
+        "result.today_task_earned_points": "number",
+        "result.newly_completed_task_ids": "array"
+      },
+      "observed": {
+        "tasks": [
+          {
+            "task_id": 2,
+            "name": "首次 AI 问答",
+            "status": 2
+          },
+          {
+            "task_id": 4,
+            "name": "解析文档",
+            "status": 2
+          },
+          {
+            "task_id": 3,
+            "name": "生成 PPT",
+            "status": 1
+          },
+          {
+            "task_id": 5,
+            "name": "每日登录",
+            "status": 2
+          }
+        ]
+      },
+      "observedNote": "status 2=已完成，1=未完成；任务由服务端按真实 AI 行为判定，无上报接口",
+      "available": true,
+      "evidence": "反编译实证 + 抓包实证（主对话实测，脚本临时目录，可复现）"
+    },
+    {
+      "id": "aitoken.ack",
+      "name": "确认新积分",
+      "method": "POST",
+      "path": "/v2/vipcenter/aitoken/ack",
+      "url": "https://docs.qq.com/v2/vipcenter/aitoken/ack",
+      "sources": [
+        {
+          "file": "packages/miniapp-home/deps/78.js",
+          "line": 1966,
+          "what": "URL 字面量"
+        },
+        {
+          "file": "packages/miniapp-home/home-v2/home-v2.js",
+          "line": 191,
+          "what": "acknowledgeNewPoints 的 POST 调用"
+        }
+      ],
+      "caller": "acknowledgeNewPoints() -> POST g.x {}",
+      "purpose": "确认新积分/任务完成提示；客户端构造空对象，中间件注入 xsrf，实际 body 只带 xsrf",
+      "request": {
+        "xsrf": "string"
+      },
+      "response": "客户端不读取",
+      "available": true,
+      "evidence": "反编译实证 + 抓包实证（主对话实测，脚本临时目录，可复现）"
+    }
+  ],
+  "notFound": [
+    {
+      "item": "模型列表接口",
+      "conclusion": "本包内不存在",
+      "evidence": "反编译实证（全包检索 model/models）"
+    },
+    {
+      "item": "本地文件上传接口",
+      "conclusion": "小程序包内不存在；MpFileService 已下线，直接报错",
+      "evidence": "反编译实证 74.js:15650-15676"
+    },
+    {
+      "item": "WorkBuddy/元宝模型转发",
+      "conclusion": "无证据；workbuddy 仅出现在分享面板",
+      "evidence": "反编译实证（全包检索）"
+    },
+    {
+      "item": "聊天图片上传接口",
+      "conclusion": "插件侧实测 /v1/image/upload?usage=5 可用（见 image.upload）；小程序包内只有字面量，没有 chatbox 调用链",
+      "evidence": "反编译实证 74.js:6028、74.js:11256-11260、74.js:11511-11517、deps/49.js:718；插件侧实测"
+    },
+    {
+      "item": "任务完成上报接口",
+      "conclusion": "全包无字面量；任务由服务端按真实 AI 行为判定，客户端只拉列表 + ack",
+      "evidence": "反编译实证（全包检索）+ 抓包实证（主对话实测，脚本临时目录，可复现）"
+    }
+  ]
+}

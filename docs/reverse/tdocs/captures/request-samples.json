@@ -1,0 +1,221 @@
+{
+  "note": "以下报文按代码字段构造点重建，不是抓包。用途是给后续实测提供起点；字段值需服务端真实返回才能确认。",
+  "host": "https://docs.qq.com",
+  "common": {
+    "query": "?xsrf=<8hex>",
+    "cookie": "uid=<uid>; uid_key=<uid_key>; utype=wx; wx_appid=<...>; wx_openid=<...>; wx_unionid=<...>; TOK=<8hex>",
+    "header": {
+      "Content-Type": "application/json",
+      "Accept": "text/event-stream"
+    },
+    "bodyXsrf": "<8hex 必须与 query 的 xsrf 和 cookie 的 TOK 一致>"
+  },
+  "samples": [
+    {
+      "name": "chat.firstTurn",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/chat",
+      "body": {
+        "thread_id": "",
+        "messages": [
+          {
+            "role": "user",
+            "content_parts": [
+              {"type": "text", "text": "帮我总结这份合同"}
+            ]
+          }
+        ],
+        "contexts": [
+          {"channel": "home", "params": "{\"channel\":\"home\",\"fileId\":\"\"}"}
+        ],
+        "xsrf": "<8hex>"
+      },
+      "evidence": "74.js:15421-15449"
+    },
+    {
+      "name": "chat.withOnlineDoc",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/chat",
+      "body": {
+        "thread_id": "",
+        "messages": [
+          {
+            "role": "user",
+            "content_parts": [
+              {"type": "text", "text": "总结一下"},
+              {"type": "online_doc", "online_doc": {"file_id": "300000000$abc123", "title": "合同.docx", "mime_type": "application/vnd.tdocs-apps.doc", "url": ""}}
+            ]
+          }
+        ],
+        "contexts": [
+          {"channel": "home", "params": "{\"channel\":\"home\",\"fileId\":\"\"}"}
+        ],
+        "xsrf": "<8hex>"
+      },
+      "evidence": "74.js:11484-11495, 74.js:13548-13590"
+    },
+    {
+      "name": "chat.withTemplate",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/chat",
+      "body": {
+        "thread_id": "",
+        "messages": [
+          {
+            "role": "user",
+            "content_parts": [
+              {"type": "template", "template": {"template_id": "xxx", "title": "周报", "description": "", "covers": ["https://..."]}},
+              {"type": "reminder", "text": "<模板自带的 hiddenPrompt>"}
+            ]
+          }
+        ],
+        "contexts": [
+          {"channel": "home", "params": "{\"channel\":\"home\",\"fileId\":\"\"}"}
+        ],
+        "xsrf": "<8hex>"
+      },
+      "evidence": "74.js:11298-11313"
+    },
+    {
+      "name": "chat.answerAskUserQuestion",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/chat",
+      "body": {
+        "thread_id": "<thread>",
+        "messages": [
+          {
+            "role": "tool",
+            "toolCallId": "<toolCallId>",
+            "content": "{\"q1\":\"选项A\"}",
+            "answer_token": "<answer_token>"
+          }
+        ],
+        "xsrf": "<8hex>"
+      },
+      "note": "此调用用 httpRequest（非流式），客户端把响应当对象读 code/retcode；是否为 JSON 需抓包确认",
+      "evidence": "74.js:17044-17057, 74.js:17124-17134"
+    },
+    {
+      "name": "readstream",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/readstream",
+      "body": {
+        "thread_id": "<thread>",
+        "cursor": "<history.result.next_cursor>",
+        "xsrf": "<8hex>"
+      },
+      "evidence": "74.js:15580-15591"
+    },
+    {
+      "name": "runtimes",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/runtimes",
+      "body": {
+        "page": 1,
+        "page_size": 50,
+        "channel": "home",
+        "file_id": "",
+        "combined_channels": ["home", "desktop"],
+        "xsrf": "<8hex>"
+      },
+      "evidence": "74.js:17084-17122, 74.js:21497-21527"
+    },
+    {
+      "name": "runtime.delete",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/runtime/delete",
+      "body": {"runtime_id": "<thread>", "xsrf": "<8hex>"},
+      "evidence": "74.js:21529-21547"
+    },
+    {
+      "name": "runtime.rename",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/runtime/rename",
+      "body": {"runtime_id": "<thread>", "runtime_name": "新标题", "xsrf": "<8hex>"},
+      "evidence": "74.js:21549-21577"
+    },
+    {
+      "name": "runtime.pin",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/runtime/pin",
+      "body": {"runtime_id": "<thread>", "pinned": true, "xsrf": "<8hex>"},
+      "evidence": "74.js:21587-21612"
+    },
+    {
+      "name": "cancel",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/cancel",
+      "body": {"thread_id": "<thread>", "xsrf": "<8hex>"},
+      "evidence": "74.js:15552-15578"
+    },
+    {
+      "name": "history",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/history",
+      "body": {"thread_id": "<thread>", "channel": "home", "xsrf": "<8hex>"},
+      "evidence": "74.js:15456-15480"
+    },
+    {
+      "name": "runtime.artifacts",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/runtime/artifacts",
+      "body": {"runtime_id": "<thread>", "xsrf": "<8hex>"},
+      "evidence": "74.js:16886-16917"
+    },
+    {
+      "name": "feedback.like",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/feedback",
+      "body": {"message_id": "<traceId>", "thread_id": "<thread>", "feedback_type": "like", "channel": "home", "xsrf": "<8hex>"},
+      "evidence": "74.js:18815-18830"
+    },
+    {
+      "name": "feedback.dislike",
+      "method": "POST",
+      "path": "/api/v6/agentgateway/feedback",
+      "body": {"message_id": "<traceId>", "thread_id": "<thread>", "feedback_type": "dislike", "feedback_reasons": ["misunderstood"], "feedback_comment": "回答偏题", "channel": "home", "xsrf": "<8hex>"},
+      "evidence": "74.js:18802-18830"
+    },
+    {
+      "name": "recommend.questions",
+      "method": "POST",
+      "path": "/api/v6/recommend/ai/questions",
+      "body": {"channel": "home", "doc_state": 0, "file_id": "300000000$abc123", "limit": 0, "xsrf": "<8hex>"},
+      "evidence": "74.js:21680-21699"
+    },
+    {
+      "name": "recommend.quick_entries",
+      "method": "POST",
+      "path": "/api/v6/recommend/ai/quick_entries",
+      "body": {"channel": "home", "platform": 2},
+      "evidence": "74.js:2013-2023, 74.js:16088-16091"
+    },
+    {
+      "name": "recommend.upload_suggestions",
+      "method": "POST",
+      "path": "/api/v6/recommend/ai/upload_suggestions",
+      "body": {"items": [{"file_id": "abc123"}]},
+      "evidence": "74.js:13218-13231"
+    },
+    {
+      "name": "copilot.saveAsDoc",
+      "method": "POST",
+      "path": "/v1/ai/copilot/conversations/",
+      "header": {
+        "Content-Type": "text/plain;charset=UTF-8",
+        "Accept": "text/event-stream",
+        "x-ai-channel": "tencentdocs",
+        "x-ai-file-id": "",
+        "x-ai-scenario": "smartcanvas"
+      },
+      "body": {
+        "author": {"role": "user"},
+        "action": {"type": 26, "createFile": {"category": "smartcanvas", "fileText": "<助手回复文本>", "title": "<标题>", "textType": 1}}
+      },
+      "note": "URL 属于 docs.qq.com，其他 AI 接口同样会被中间件注入 xsrf；但本接口 Content-Type 是 text/plain，wx.request 对 object body 的序列化方式与 xsrf 的落点（body 还是 query）需抓包确认",
+      "evidence": "74.js:20680-20700, 74.js:20858-20875"
+    }
+  ],
+  "sseFrameExampleReconstructed": "data: {\"type\":\"RUN_STARTED\",\"threadId\":\"<id>\"}\n\ndata: {\"type\":\"TEXT_MESSAGE_START\",\"messageId\":\"m1\",\"role\":\"assistant\"}\n\ndata: {\"type\":\"TEXT_MESSAGE_CONTENT\",\"messageId\":\"m1\",\"delta\":\"你好\"}\n\ndata: {\"type\":\"RUN_FINISHED\"}\n\n",
+  "sseFrameExampleNote": "帧形态由解析器与字段读取点重建，不是抓包；服务端可能同时输出 event: 行和注释心跳，客户端都不依赖。"
+}

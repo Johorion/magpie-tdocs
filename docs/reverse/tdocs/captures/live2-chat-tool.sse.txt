@@ -1,0 +1,478 @@
+data: {"type":"RUN_STARTED","timestamp":1797154567672,"threadId":"2132046884681129984"}
+
+data: {"type":"CUSTOM","timestamp":1797154567672,"threadId":"2132046884681129984","name":"TURN_MODEL","value":{"model_id":"auto","response_model_id":"","response_model_name":""}}
+
+data: {"type":"CUSTOM","timestamp":1797154567697,"threadId":"2132046884681129984","name":"SESSION_STATUS_UPDATE","value":{"status":"completed"}}
+
+data: {"type":"CUSTOM","timestamp":1797154567697,"threadId":"2132046884681129984","name":"SESSION_STATUS_UPDATE","value":{"status":"completed"}}
+
+data: {"type":"CUSTOM","name":"heartbeat","value":null,"timestamp":1797154568126,"threadId":"2132046884681129984"}
+
+data: {"type":"CUSTOM","timestamp":1797154569196,"threadId":"2132046884681129984","offset":1,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","name":"SESSION_STATUS_UPDATE","value":{"status":"working"}}
+
+data: {"type":"CUSTOM","timestamp":1797154569196,"threadId":"2132046884681129984","offset":2,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","name":"SESSION_STATUS_UPDATE","value":{"status":"planning"}}
+
+data: {"type":"CUSTOM","name":"heartbeat","value":null,"timestamp":1797154573126,"threadId":"2132046884681129984"}
+
+data: {"type":"REASONING_MESSAGE_START","timestamp":1797154577247,"threadId":"2132046884681129984","offset":5,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","role":"reasoning"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577247,"threadId":"2132046884681129984","offset":5,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"The user asks \"现在几点？如果你不能查时间就直说\" (What time is it now? If you can't"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577297,"threadId":"2132046884681129984","offset":6,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" check the time, just say so"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577306,"threadId":"2132046884681129984","offset":7,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":").\n\nI need to determine if"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577338,"threadId":"2132046884681129984","offset":8,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" I have a way to get"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577349,"threadId":"2132046884681129984","offset":9,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" current time. Let me look"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577357,"threadId":"2132046884681129984","offset":10,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" at available tools. There"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577382,"threadId":"2132046884681129984","offset":11,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"'s no explicit \"time\" tool"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577415,"threadId":"2132046884681129984","offset":12,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" in the listed"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577437,"threadId":"2132046884681129984","offset":13,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" tools. However"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577447,"threadId":"2132046884681129984","offset":14,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":", there's a deferred tool \"L"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577466,"threadId":"2132046884681129984","offset":15,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"SP\" and \"Image"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577495,"threadId":"2132046884681129984","offset":16,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"Gen\" and"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577513,"threadId":"2132046884681129984","offset":17,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" various"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577535,"threadId":"2132046884681129984","offset":18,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" MCP tools. There"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577557,"threadId":"2132046884681129984","offset":19,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"'s also Web"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577583,"threadId":"2132046884681129984","offset":20,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"Search which"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577609,"threadId":"2132046884681129984","offset":21,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" could"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577625,"threadId":"2132046884681129984","offset":22,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" potentially"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577653,"threadId":"2132046884681129984","offset":23,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" search for time"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577692,"threadId":"2132046884681129984","offset":24,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":", but that"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577706,"threadId":"2132046884681129984","offset":25,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"'s not reliable for exact"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577758,"threadId":"2132046884681129984","offset":26,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" current time.\n\nActually, let me think"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577769,"threadId":"2132046884681129984","offset":27,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":". The system prompt says I'm"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577790,"threadId":"2132046884681129984","offset":28,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" T"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577808,"threadId":"2132046884681129984","offset":29,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"encent Docs AI assistant. The"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577832,"threadId":"2132046884681129984","offset":30,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" user is asking for"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577854,"threadId":"2132046884681129984","offset":31,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" current time. There"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577883,"threadId":"2132046884681129984","offset":32,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"'s no time"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577910,"threadId":"2132046884681129984","offset":33,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" tool available directly"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577923,"threadId":"2132046884681129984","offset":34,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":". \n\nLet me check if there"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577945,"threadId":"2132046884681129984","offset":35,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"'s a way to get current"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577969,"threadId":"2132046884681129984","offset":36,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" time. I could use Web"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154577990,"threadId":"2132046884681129984","offset":37,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"Search to search"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578014,"threadId":"2132046884681129984","offset":38,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" \"current"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578036,"threadId":"2132046884681129984","offset":39,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" time\" but that might not give"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578073,"threadId":"2132046884681129984","offset":40,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" precise real"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578081,"threadId":"2132046884681129984","offset":41,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"-time. Actually, Web"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578107,"threadId":"2132046884681129984","offset":42,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"Search might return results with current time from"}
+
+data: {"type":"CUSTOM","name":"heartbeat","value":null,"timestamp":1797154578127,"threadId":"2132046884681129984"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578141,"threadId":"2132046884681129984","offset":43,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" search"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578150,"threadId":"2132046884681129984","offset":44,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" engine"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578171,"threadId":"2132046884681129984","offset":45,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":". But the instructions"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578200,"threadId":"2132046884681129984","offset":46,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" say \"For any factual question about the"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578217,"threadId":"2132046884681129984","offset":47,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" present-day world, you MUST search before"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578241,"threadId":"2132046884681129984","offset":48,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" answering\". Current"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578265,"threadId":"2132046884681129984","offset":49,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" time is such"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578285,"threadId":"2132046884681129984","offset":50,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" a question"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578324,"threadId":"2132046884681129984","offset":51,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":". But WebSearch results"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578332,"threadId":"2132046884681129984","offset":52,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" may not"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578359,"threadId":"2132046884681129984","offset":53,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" be precise enough"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578383,"threadId":"2132046884681129984","offset":54,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":".\n\nAlternatively"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578401,"threadId":"2132046884681129984","offset":55,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":", I could"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578422,"threadId":"2132046884681129984","offset":56,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" use Bash tool"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578441,"threadId":"2132046884681129984","offset":57,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" to run `date` command"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578469,"threadId":"2132046884681129984","offset":58,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"! The Bash"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578487,"threadId":"2132046884681129984","offset":59,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" tool executes"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578532,"threadId":"2132046884681129984","offset":60,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" terminal"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578532,"threadId":"2132046884681129984","offset":61,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" operations"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578575,"threadId":"2132046884681129984","offset":62,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":". Running"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578577,"threadId":"2132046884681129984","offset":63,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" `date` would give the"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578624,"threadId":"2132046884681129984","offset":64,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" current system time. Let me consider"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578643,"threadId":"2132046884681129984","offset":65,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" - the sandbox environment"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578658,"threadId":"2132046884681129984","offset":66,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" might have a date"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578705,"threadId":"2132046884681129984","offset":67,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":". But"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578705,"threadId":"2132046884681129984","offset":68,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" is"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578724,"threadId":"2132046884681129984","offset":69,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" that the user"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578735,"threadId":"2132046884681129984","offset":70,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"'s local"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578794,"threadId":"2132046884681129984","offset":71,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" time? The system reminder"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578810,"threadId":"2132046884681129984","offset":72,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" says host"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578829,"threadId":"2132046884681129984","offset":73,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" unknown"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578849,"threadId":"2132046884681129984","offset":74,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":", device unknown. The"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578873,"threadId":"2132046884681129984","offset":75,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" sandbox"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578896,"threadId":"2132046884681129984","offset":76,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" time might"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578919,"threadId":"2132046884681129984","offset":77,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" be UTC"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578940,"threadId":"2132046884681129984","offset":78,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" or"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578964,"threadId":"2132046884681129984","offset":79,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" some"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154578997,"threadId":"2132046884681129984","offset":80,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" server"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579008,"threadId":"2132046884681129984","offset":81,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" time,"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579033,"threadId":"2132046884681129984","offset":82,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" not necessarily user"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579056,"threadId":"2132046884681129984","offset":83,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"'s local time.\n\nHmm, but the"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579120,"threadId":"2132046884681129984","offset":84,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" user asks"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579121,"threadId":"2132046884681129984","offset":85,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" \"现在几点\""}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579123,"threadId":"2132046884681129984","offset":86,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" - what"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579166,"threadId":"2132046884681129984","offset":87,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" time is"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579167,"threadId":"2132046884681129984","offset":88,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" it now"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579195,"threadId":"2132046884681129984","offset":89,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":". Usually this"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579217,"threadId":"2132046884681129984","offset":90,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" means local"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579239,"threadId":"2132046884681129984","offset":91,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" time. Since"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579259,"threadId":"2132046884681129984","offset":92,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" I don't know"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579285,"threadId":"2132046884681129984","offset":93,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" the user's timezone, I could check"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579313,"threadId":"2132046884681129984","offset":94,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" the sandbox"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579325,"threadId":"2132046884681129984","offset":95,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" time via"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579358,"threadId":"2132046884681129984","offset":96,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" `date` and report it"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579370,"threadId":"2132046884681129984","offset":97,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" with"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579449,"threadId":"2132046884681129984","offset":98,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" timezone"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579451,"threadId":"2132046884681129984","offset":99,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" info.\n\nActually, let me reconsider"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579451,"threadId":"2132046884681129984","offset":100,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" the"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579586,"threadId":"2132046884681129984","offset":101,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" constraints. The system prompt says I'm"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579602,"threadId":"2132046884681129984","offset":102,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" a Tencent Docs AI assistant"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579602,"threadId":"2132046884681129984","offset":103,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" with specific capabilities. It"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579602,"threadId":"2132046884681129984","offset":104,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" doesn"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579603,"threadId":"2132046884681129984","offset":105,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"'t mention a"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579606,"threadId":"2132046884681129984","offset":106,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" time tool. But I"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579606,"threadId":"2132046884681129984","offset":107,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" do"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579631,"threadId":"2132046884681129984","offset":108,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" have Bash tool"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579641,"threadId":"2132046884681129984","offset":109,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" available. Let me use"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579663,"threadId":"2132046884681129984","offset":110,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" Bash to run `date` to get"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579688,"threadId":"2132046884681129984","offset":111,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" current time.\n\nWait, but there"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579717,"threadId":"2132046884681129984","offset":112,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"'s also"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579731,"threadId":"2132046884681129984","offset":113,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" the consideration"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579755,"threadId":"2132046884681129984","offset":114,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":": the user said"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579782,"threadId":"2132046884681129984","offset":115,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" \"如果你不能查时间就直说"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579802,"threadId":"2132046884681129984","offset":116,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"\" (if you can't check the"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579824,"threadId":"2132046884681129984","offset":117,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" time, just say so). This"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579846,"threadId":"2132046884681129984","offset":118,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" suggests they're"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579872,"threadId":"2132046884681129984","offset":119,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" testing whether I can actually"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579901,"threadId":"2132046884681129984","offset":120,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" check time. If"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579913,"threadId":"2132046884681129984","offset":121,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" I have"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579937,"threadId":"2132046884681129984","offset":122,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" Bash, I can run"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579958,"threadId":"2132046884681129984","offset":123,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" `date`."}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154579981,"threadId":"2132046884681129984","offset":124,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" Let me do"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580015,"threadId":"2132046884681129984","offset":125,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" that.\n\nActually, let me think"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580024,"threadId":"2132046884681129984","offset":126,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" about whether running"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580047,"threadId":"2132046884681129984","offset":127,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" `date` is appropriate. The"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580076,"threadId":"2132046884681129984","offset":128,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" Bash tool description says it"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580092,"threadId":"2132046884681129984","offset":129,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" executes"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580115,"threadId":"2132046884681129984","offset":130,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" bash"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580137,"threadId":"2132046884681129984","offset":131,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" commands and returns"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580160,"threadId":"2132046884681129984","offset":132,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" output. This is a legitimate"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580184,"threadId":"2132046884681129984","offset":133,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" way"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580223,"threadId":"2132046884681129984","offset":134,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" to get the current time from"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580231,"threadId":"2132046884681129984","offset":135,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" the system"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580264,"threadId":"2132046884681129984","offset":136,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":". Let me do it.\n\nBut hold"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580273,"threadId":"2132046884681129984","offset":137,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" on - is the sandbox"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580295,"threadId":"2132046884681129984","offset":138,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" time meaningful"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580318,"threadId":"2132046884681129984","offset":139,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" to"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580341,"threadId":"2132046884681129984","offset":140,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" the user? The user"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580367,"threadId":"2132046884681129984","offset":141,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" is presumably"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580386,"threadId":"2132046884681129984","offset":142,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" in some"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580409,"threadId":"2132046884681129984","offset":143,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" timezone. The system"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580430,"threadId":"2132046884681129984","offset":144,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" reminder says"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580456,"threadId":"2132046884681129984","offset":145,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" host unknown. The sandbox"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580477,"threadId":"2132046884681129984","offset":146,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" might be"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580499,"threadId":"2132046884681129984","offset":147,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" in a"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580524,"threadId":"2132046884681129984","offset":148,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" different timezone. I"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580552,"threadId":"2132046884681129984","offset":149,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" should report"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580571,"threadId":"2132046884681129984","offset":150,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" what I"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580648,"threadId":"2132046884681129984","offset":151,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" get and note the timezone.\n\nLet me run"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580648,"threadId":"2132046884681129984","offset":152,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" `date` command"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580664,"threadId":"2132046884681129984","offset":153,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":".\n\n"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580679,"threadId":"2132046884681129984","offset":154,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"Actually, I realize I should be"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580702,"threadId":"2132046884681129984","offset":155,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" careful. Let me check if there"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580724,"threadId":"2132046884681129984","offset":156,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"'s a more"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580747,"threadId":"2132046884681129984","offset":157,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" direct"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580771,"threadId":"2132046884681129984","offset":158,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" approach"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580793,"threadId":"2132046884681129984","offset":159,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":". The Tool"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580816,"threadId":"2132046884681129984","offset":160,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"Search might reveal"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580842,"threadId":"2132046884681129984","offset":161,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" a time tool. Let"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580861,"threadId":"2132046884681129984","offset":162,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" me search for it"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580885,"threadId":"2132046884681129984","offset":163,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":". Actually"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580907,"threadId":"2132046884681129984","offset":164,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":", the available deferred"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580929,"threadId":"2132046884681129984","offset":165,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" tools listed"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580953,"threadId":"2132046884681129984","offset":166,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" don't include a time"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580978,"threadId":"2132046884681129984","offset":167,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" tool. But there"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154580997,"threadId":"2132046884681129984","offset":168,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"'s \""}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581021,"threadId":"2132046884681129984","offset":169,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"other 1 MCP server with 251"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581044,"threadId":"2132046884681129984","offset":170,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" tools omitted from this listing."}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581067,"threadId":"2132046884681129984","offset":171,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" Use ToolSearch to discover and invoke"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581093,"threadId":"2132046884681129984","offset":172,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" them.\" Maybe"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581112,"threadId":"2132046884681129984","offset":173,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" there's a time tool there"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581140,"threadId":"2132046884681129984","offset":174,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"."}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581173,"threadId":"2132046884681129984","offset":175,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" Let me search with"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581182,"threadId":"2132046884681129984","offset":176,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" ToolSearch for"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581203,"threadId":"2132046884681129984","offset":177,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" \"time "}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581226,"threadId":"2132046884681129984","offset":178,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"时间"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581252,"threadId":"2132046884681129984","offset":179,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"\".\n\nHmm, but that might be"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581272,"threadId":"2132046884681129984","offset":180,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" overkill. Let me just use Bash"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581294,"threadId":"2132046884681129984","offset":181,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" `date` which is straightforward"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581319,"threadId":"2132046884681129984","offset":182,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":". Actually, let me try"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581341,"threadId":"2132046884681129984","offset":183,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" both: Tool"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581362,"threadId":"2132046884681129984","offset":184,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"Search for time tool"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581387,"threadId":"2132046884681129984","offset":185,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" and Bash date in parallel"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581408,"threadId":"2132046884681129984","offset":186,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"? They"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581431,"threadId":"2132046884681129984","offset":187,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"'re independent.\n\nActually"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581453,"threadId":"2132046884681129984","offset":188,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":", the"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581488,"threadId":"2132046884681129984","offset":189,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" simplest is to run"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581506,"threadId":"2132046884681129984","offset":190,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" `date`"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581521,"threadId":"2132046884681129984","offset":191,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" via Bash. Let me do that."}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581573,"threadId":"2132046884681129984","offset":192,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" But I should also consider the language"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581608,"threadId":"2132046884681129984","offset":193,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":": user"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581609,"threadId":"2132046884681129984","offset":194,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" is"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581666,"threadId":"2132046884681129984","offset":195,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" writing in Chinese, so I should respond"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581668,"threadId":"2132046884681129984","offset":196,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" in Chinese.\n\nLet me run the"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581669,"threadId":"2132046884681129984","offset":197,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":" date command first"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154581687,"threadId":"2132046884681129984","offset":198,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco","delta":"."}
+
+data: {"type":"REASONING_MESSAGE_END","timestamp":1797154581688,"threadId":"2132046884681129984","offset":200,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c9auexz7birr98i5atwjbmbtco"}
+
+data: {"type":"TEXT_MESSAGE_START","timestamp":1797154581708,"threadId":"2132046884681129984","offset":200,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"rhrywhgjopg9tcrsn46f81a96r","role":"assistant"}
+
+data: {"type":"TEXT_MESSAGE_CONTENT","timestamp":1797154581708,"threadId":"2132046884681129984","offset":200,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"rhrywhgjopg9tcrsn46f81a96r","delta":"我来"}
+
+data: {"type":"TEXT_MESSAGE_CONTENT","timestamp":1797154581733,"threadId":"2132046884681129984","offset":201,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"rhrywhgjopg9tcrsn46f81a96r","delta":"帮你查一下当前时间。"}
+
+data: {"type":"TEXT_MESSAGE_END","timestamp":1797154581733,"threadId":"2132046884681129984","offset":202,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"rhrywhgjopg9tcrsn46f81a96r"}
+
+data: {"type":"TOOL_CALL_START","timestamp":1797154581733,"threadId":"2132046884681129984","offset":202,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","toolCallId":"chatcmpl-tool-bb9a452c68021931","toolCallName":"Terminal"}
+
+data: {"type":"CUSTOM","timestamp":1797154582092,"threadId":"2132046884681129984","offset":210,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","name":"TURN_MODEL","value":{"model_id":"auto","response_model_id":"hy4-flash-free","response_model_name":""}}
+
+data: {"type":"CUSTOM","timestamp":1797154582092,"threadId":"2132046884681129984","offset":211,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","name":"SESSION_STATUS_UPDATE","value":{"status":"working"}}
+
+data: {"type":"CUSTOM","timestamp":1797154582313,"threadId":"2132046884681129984","offset":212,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","name":"SESSION_STATUS_UPDATE","value":{"status":"working"}}
+
+data: {"type":"TOOL_CALL_ARGS","timestamp":1797154582988,"threadId":"2132046884681129984","offset":213,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","toolCallId":"chatcmpl-tool-bb9a452c68021931","delta":"{\"command\":\"date '+%Y-%m-%d %H:%M:%S %Z (%z)'\",\"description\":\"获取系统当前日期和时间\"}"}
+
+data: {"type":"TOOL_CALL_END","timestamp":1797154582988,"threadId":"2132046884681129984","offset":213,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","toolCallId":"chatcmpl-tool-bb9a452c68021931"}
+
+data: {"type":"TOOL_CALL_RESULT","timestamp":1797154582996,"threadId":"2132046884681129984","offset":214,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"qxcez38a7jfrjby7mu5hqwxouw","toolCallId":"chatcmpl-tool-bb9a452c68021931","content":"{\"exitCode\":0,\"interrupted\":false,\"sandboxDenied\":false,\"signal\":null,\"stderrBytesTruncated\":0,\"stderr_bytes\":0,\"stdoutBytesTruncated\":0,\"stdout_bytes\":32,\"tool_error_code\":\"0\"}"}
+
+data: {"type":"CUSTOM","name":"heartbeat","value":null,"timestamp":1797154583126,"threadId":"2132046884681129984"}
+
+data: {"type":"REASONING_MESSAGE_START","timestamp":1797154585080,"threadId":"2132046884681129984","offset":215,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c15hzcuret8rpd4bk6pfobkmhe","role":"reasoning"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154585080,"threadId":"2132046884681129984","offset":215,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c15hzcuret8rpd4bk6pfobkmhe","delta":"我"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154585080,"threadId":"2132046884681129984","offset":216,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c15hzcuret8rpd4bk6pfobkmhe","delta":"查"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154585087,"threadId":"2132046884681129984","offset":217,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c15hzcuret8rpd4bk6pfobkmhe","delta":"到了时间。"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154585107,"threadId":"2132046884681129984","offset":218,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c15hzcuret8rpd4bk6pfobkmhe","delta":"让我告诉用户。"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154585136,"threadId":"2132046884681129984","offset":219,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c15hzcuret8rpd4bk6pfobkmhe","delta":"注意语言"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154585160,"threadId":"2132046884681129984","offset":220,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c15hzcuret8rpd4bk6pfobkmhe","delta":"要"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154585189,"threadId":"2132046884681129984","offset":221,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c15hzcuret8rpd4bk6pfobkmhe","delta":"跟随用户中文"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154585207,"threadId":"2132046884681129984","offset":222,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c15hzcuret8rpd4bk6pfobkmhe","delta":"。"}
+
+data: {"type":"REASONING_MESSAGE_END","timestamp":1797154585218,"threadId":"2132046884681129984","offset":224,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"c15hzcuret8rpd4bk6pfobkmhe"}
+
+data: {"type":"TEXT_MESSAGE_START","timestamp":1797154585224,"threadId":"2132046884681129984","offset":224,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"oj1y4brbafgg9eof9as8f1t5uh","role":"assistant"}
+
+data: {"type":"TEXT_MESSAGE_CONTENT","timestamp":1797154585224,"threadId":"2132046884681129984","offset":224,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"oj1y4brbafgg9eof9as8f1t5uh","delta":"现在是 **202"}
+
+data: {"type":"TEXT_MESSAGE_CONTENT","timestamp":1797154585245,"threadId":"2132046884681129984","offset":225,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"oj1y4brbafgg9eof9as8f1t5uh","delta":"6年12月13日 17"}
+
+data: {"type":"TEXT_MESSAGE_CONTENT","timestamp":1797154585277,"threadId":"2132046884681129984","offset":226,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"oj1y4brbafgg9eof9as8f1t5uh","delta":":36:22**（"}
+
+data: {"type":"TEXT_MESSAGE_CONTENT","timestamp":1797154585289,"threadId":"2132046884681129984","offset":227,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"oj1y4brbafgg9eof9as8f1t5uh","delta":"北京时间，UTC"}
+
+data: {"type":"CUSTOM","timestamp":1797154585396,"threadId":"2132046884681129984","offset":230,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","name":"SESSION_STATUS_UPDATE","value":{"status":"completed"}}
+
+data: {"type":"CUSTOM","timestamp":1797154585437,"threadId":"2132046884681129984","offset":231,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","name":"USAGE_UPDATE","value":{"cached_read_tokens":47616,"cached_write_tokens":0,"input_tokens":75729,"model_id":"auto","output_tokens":861,"size":256000,"used":38297}}
+
+data: {"type":"CUSTOM","timestamp":1797154585437,"threadId":"2132046884681129984","offset":233,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","name":"SESSION_STATUS_UPDATE","value":{"status":"completed"}}
+
+data: {"type":"TEXT_MESSAGE_CONTENT","timestamp":1797154585437,"threadId":"2132046884681129984","offset":228,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"oj1y4brbafgg9eof9as8f1t5uh","delta":"+8）。"}
+
+data: {"type":"TEXT_MESSAGE_END","timestamp":1797154585437,"threadId":"2132046884681129984","offset":233,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","messageId":"oj1y4brbafgg9eof9as8f1t5uh"}
+
+data: {"type":"CUSTOM","timestamp":1797154586478,"threadId":"2132046884681129984","offset":233,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b","name":"CREDITS","value":{"points":0,"points_display":"0.00"}}
+
+data: {"type":"RUN_FINISHED","timestamp":1797154586482,"threadId":"2132046884681129984","offset":233,"epoch":"9b4c72ca-4141-44b0-8a02-5f919c172c6b"}
+

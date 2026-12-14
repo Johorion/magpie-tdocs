@@ -1,0 +1,112 @@
+{
+  "source": "packages/miniapp-home/deps/74.js",
+  "transportErrors": [
+    {
+      "condition": "HTTP 非 2xx",
+      "clientError": "Chatbox SSE request failed with status <code>",
+      "uiBehavior": "按 network 类错误处理；错误详情可复制",
+      "evidence": "78.js:503-508, 74.js:10696-10704"
+    },
+    {
+      "condition": "HTTP 2xx 但 body 为空",
+      "clientError": "Chatbox SSE response contained no data",
+      "evidence": "78.js:509-512"
+    },
+    {
+      "condition": "60 秒无 chunk",
+      "clientError": "Chatbox SSE request failed with status ... / network timeout (no data for 60000ms)",
+      "uiBehavior": "显示网络连接超时",
+      "evidence": "74.js:15333-15340, 74.js:18722-18730"
+    },
+    {
+      "condition": "SSE data 不是 JSON 或无 string type",
+      "clientError": "日志记录后丢弃该帧",
+      "evidence": "74.js:15318-15328"
+    }
+  ],
+  "runRetcodes": [
+    {
+      "retcode": 439902,
+      "meaning": "未登录/登录态失效",
+      "zhCN": "登录已失效,请重新登录后重试",
+      "en": "Your session has expired. Please sign in and try again.",
+      "evidence": "74.js:18505-18508, 74.js:3914"
+    },
+    {
+      "retcode": 439903,
+      "meaning": "无权限",
+      "zhCN": "没有该会话的访问权限",
+      "en": "You do not have access to this conversation.",
+      "evidence": "74.js:18509-18511, 74.js:3915"
+    },
+    {
+      "retcode": 439904,
+      "meaning": "获取 token 失败",
+      "zhCN": "获取登录凭证失败,请稍后重试",
+      "en": "Failed to fetch credentials. Please try again later.",
+      "evidence": "74.js:18512-18514, 74.js:3916"
+    },
+    {
+      "retcode": 439905,
+      "meaning": "参数错误",
+      "zhCN": "请求参数有误,请检查后重试",
+      "en": "Invalid request. Please check and try again.",
+      "evidence": "74.js:18515-18517, 74.js:3917"
+    },
+    {
+      "retcode": 439906,
+      "meaning": "限流",
+      "zhCN": "操作过于频繁,请稍后再试",
+      "en": "Too many requests. Please try again later.",
+      "evidence": "74.js:18518-18520, 74.js:3918"
+    },
+    {
+      "retcode": 439907,
+      "meaning": "积分不足（ToC）",
+      "zhCN": "用户积分不足，无法执行操作",
+      "en": "Insufficient credits. Unable to perform this operation.",
+      "extra": "额外触发积分不足付费引导（按 vip 等级分层）",
+      "evidence": "74.js:18521-18523, 74.js:3919, 74.js:18696-18715"
+    }
+  ],
+  "suppressedRetcodes": [
+    {
+      "range": [439960, 439999],
+      "meaning": "服务端附加错误",
+      "clientAction": "suppress（不展示）",
+      "evidence": "74.js:18675-18690"
+    }
+  ],
+  "requestLayerRetcodes": [
+    {
+      "retcodes": [11000, 11004, 11005, 11006, 100000, 12100],
+      "meaning": "登录态错误",
+      "clientAction": "提示并重新登录",
+      "evidence": "deps/18.js:3762-3765"
+    }
+  ],
+  "fallbackMessages": [
+    {
+      "condition": "未匹配任何 retcode 且错误信息含 network timeout",
+      "zhCN": "网络连接超时,请稍后重试",
+      "evidence": "74.js:3929"
+    },
+    {
+      "condition": "未匹配任何 retcode",
+      "zhCN": "服务暂时不可用,请稍后重试",
+      "evidence": "74.js:3930"
+    }
+  ],
+  "localErrors": [
+    {
+      "case": "用户取消",
+      "part": {"type": "error", "message": "用户已取消"},
+      "evidence": "74.js:14965-14975"
+    },
+    {
+      "case": "上传本地文件",
+      "part": {"type": "error", "message": "当前环境不支持上传本地文件"},
+      "evidence": "74.js:15666-15676"
+    }
+  ]
+}

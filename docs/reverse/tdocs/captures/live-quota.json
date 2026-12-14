@@ -1,0 +1,207 @@
+{
+  "vipcenterInfoAll": {
+    "step": "2",
+    "name": "vipcenter/info/all",
+    "method": "POST",
+    "url": "https://docs.qq.com/api/vipcenter/info/all?xsrf=5b1e4a1b",
+    "requestHeaders": {
+      "Cookie": "***",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "Accept-Language": "zh-CN,zh;q=0.9",
+      "Origin": "https://docs.qq.com",
+      "Referer": "https://docs.qq.com/",
+      "Accept": "application/json, text/plain, */*",
+      "Content-Type": "application/json"
+    },
+    "requestBody": {
+      "xsrf": "5b1e4a1b"
+    },
+    "status": 200,
+    "responseHeaders": {
+      "connection": "keep-alive",
+      "content-encoding": "gzip",
+      "content-type": "application/json",
+      "date": "Sun, 13 Dec 2026 08:48:36 GMT",
+      "set-cookie": "***",
+      "strict-transport-security": "max-age=31557600; includeSubdomains;",
+      "transfer-encoding": "chunked",
+      "trpc-trans-info": "***",
+      "vary": "Accept-Encoding",
+      "x-content-type-options": "nosniff, nosniff",
+      "x-nginx-env": "2.0",
+      "x-original-code": "0",
+      "x-trace-id": "9c729263b3c14085b7e923daab8d8ed1",
+      "x-xss-protection": "1; mode=block"
+    },
+    "responseBody": {
+      "retcode": 0,
+      "msg": "成功",
+      "result": {
+        "uid": "14******48",
+        "all": {
+          "info": {
+            "vip_level": 1,
+            "avatar_frame_url": "*",
+            "renewal_status": 0,
+            "expired_status": 0,
+            "corp_vip_level": 0,
+            "cursor_id": "",
+            "cursor": "",
+            "badge_url": "*",
+            "cursor_thumbnail": "",
+            "anonymous_status": 0,
+            "buddy_one_status": 0
+          },
+          "vip": {
+            "end_time": 0,
+            "status": 1,
+            "renewal_status": 0,
+            "vendor_type": "",
+            "renewal_period": 0,
+            "latest_renewal_time": 0,
+            "begin_time": 0,
+            "expired_status": 0,
+            "create_time": "0",
+            "update_time": "0",
+            "buddy_one_operation_id": "0"
+          },
+          "super_vip": {
+            "end_time": 0,
+            "status": 1,
+            "renewal_status": 0,
+            "vendor_type": "",
+            "renewal_period": 0,
+            "latest_renewal_time": 0,
+            "begin_time": 0,
+            "expired_status": 0,
+            "create_time": "0",
+            "update_time": "0",
+            "buddy_one_operation_id": "0"
+          },
+          "decoration_config": {
+            "cursor": {
+              "always_show_self_cursor": true
+            }
+          },
+          "super_vip_plus": {
+            "end_time": 0,
+            "status": 1,
+            "renewal_status": 0,
+            "vendor_type": "",
+            "renewal_period": 0,
+            "latest_renewal_time": 0,
+            "begin_time": 0,
+            "expired_status": 0,
+            "create_time": "0",
+            "update_time": "0",
+            "buddy_one_operation_id": "0"
+          },
+          "buddy_one": {
+            "end_time": 0,
+            "status": 1,
+            "renewal_status": 0,
+            "vendor_type": "",
+            "renewal_period": 0,
+            "latest_renewal_time": 0,
+            "begin_time": 0,
+            "expired_status": 0,
+            "create_time": "0",
+            "update_time": "0",
+            "buddy_one_operation_id": "0"
+          }
+        }
+      }
+    },
+    "durationMs": 57
+  },
+  "aitokenGetV2": {
+    "step": "3",
+    "name": "aitoken/get-v2(before)",
+    "method": "POST",
+    "url": "https://docs.qq.com/v2/vipcenter/aitoken/get-v2?xsrf=e94f04d6",
+    "requestHeaders": {
+      "Cookie": "***",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "Accept-Language": "zh-CN,zh;q=0.9",
+      "Origin": "https://docs.qq.com",
+      "Referer": "https://docs.qq.com/",
+      "Accept": "application/json, text/plain, */*",
+      "Content-Type": "application/json"
+    },
+    "requestBody": {
+      "xsrf": "e94f04d6"
+    },
+    "status": 200,
+    "responseHeaders": {
+      "connection": "keep-alive",
+      "content-encoding": "gzip",
+      "content-type": "application/json",
+      "date": "Sun, 13 Dec 2026 08:48:36 GMT",
+      "set-cookie": "***",
+      "strict-transport-security": "max-age=31557600; includeSubdomains;",
+      "transfer-encoding": "chunked",
+      "trpc-trans-info": "***",
+      "vary": "Accept-Encoding",
+      "x-content-type-options": "nosniff, nosniff",
+      "x-nginx-env": "2.0",
+      "x-original-code": "0",
+      "x-trace-id": "1c66e167cbdc4f63b0f18e2924adf486",
+      "x-xss-protection": "1; mode=block"
+    },
+    "responseBody": {
+      "cgicode": 0,
+      "ret": 0,
+      "retcode": 0,
+      "msg": "成功",
+      "result": {
+        "documentRemainingDisplay": "60.00",
+        "buddyOneBalanceAvailable": false,
+        "buddyOneRemainingDisplay": "",
+        "combinedBalanceAvailable": false,
+        "combinedRemainingDisplay": "",
+        "preferredPool": 0,
+        "preferenceExplicitlySet": false,
+        "buddyOneBound": false,
+        "buddyOneVipActive": false,
+        "buddyOneVipExpireTime": "0",
+        "documentVipLevel": 1,
+        "documentIdentity": {
+          "remainingDisplay": "0.00",
+          "cycleGrantDisplay": "",
+          "nextExpireTime": "0",
+          "nextExpireAmountDisplay": "0.00"
+        },
+        "documentPurchased": {
+          "remainingDisplay": "0.00",
+          "cycleGrantDisplay": "",
+          "nextExpireTime": "0",
+          "nextExpireAmountDisplay": "0.00"
+        },
+        "documentTask": {
+          "remainingDisplay": "60.00",
+          "cycleGrantDisplay": "",
+          "nextExpireTime": "1799819857",
+          "nextExpireAmountDisplay": "20.00"
+        },
+        "buddyOneBreakdownAvailable": false,
+        "buddyOneSubscription": null,
+        "buddyOneReward": null,
+        "buddyOnePurchased": null,
+        "buddyOneOther": null,
+        "balanceTime": "1797151716",
+        "newlyCompletedTaskIds": [],
+        "buddyOneStatusAvailable": true,
+        "buddyOneBindingStatusAvailable": true,
+        "preferredPoolAvailable": true,
+        "buddyOneResourceSummary": null,
+        "documentTotalDisplay": "60.00",
+        "buddyOneTotalAvailable": false,
+        "buddyOneTotalDisplay": "",
+        "combinedTotalAvailable": false,
+        "combinedTotalDisplay": "",
+        "combinedRemaining": 60
+      }
+    },
+    "durationMs": 95
+  }
+}

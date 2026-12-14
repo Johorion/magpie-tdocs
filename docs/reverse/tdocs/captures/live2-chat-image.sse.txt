@@ -1,0 +1,188 @@
+data: {"type":"RUN_STARTED","timestamp":1797154590232,"threadId":"2132046983951900672"}
+
+data: {"type":"CUSTOM","timestamp":1797154590232,"threadId":"2132046983951900672","name":"TURN_MODEL","value":{"model_id":"auto","response_model_id":"","response_model_name":""}}
+
+data: {"type":"CUSTOM","timestamp":1797154590278,"threadId":"2132046983951900672","name":"SESSION_STATUS_UPDATE","value":{"status":"completed"}}
+
+data: {"type":"CUSTOM","timestamp":1797154590278,"threadId":"2132046983951900672","name":"SESSION_STATUS_UPDATE","value":{"status":"completed"}}
+
+data: {"type":"CUSTOM","name":"heartbeat","value":null,"timestamp":1797154591707,"threadId":"2132046983951900672"}
+
+data: {"type":"CUSTOM","timestamp":1797154591830,"threadId":"2132046983951900672","offset":1,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","name":"SESSION_STATUS_UPDATE","value":{"status":"working"}}
+
+data: {"type":"CUSTOM","timestamp":1797154591830,"threadId":"2132046983951900672","offset":2,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","name":"SESSION_STATUS_UPDATE","value":{"status":"planning"}}
+
+data: {"type":"REASONING_MESSAGE_START","timestamp":1797154595742,"threadId":"2132046983951900672","offset":5,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","role":"reasoning"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154595743,"threadId":"2132046983951900672","offset":5,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"用户"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154595744,"threadId":"2132046983951900672","offset":6,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"现在"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154595767,"threadId":"2132046983951900672","offset":7,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"问这个"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154595792,"threadId":"2132046983951900672","offset":8,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"图的颜色，"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154595816,"threadId":"2132046983951900672","offset":9,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"首先"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154595841,"threadId":"2132046983951900672","offset":10,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"看"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154595859,"threadId":"2132046983951900672","offset":11,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"的是腾讯文档的"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154595893,"threadId":"2132046983951900672","offset":12,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"logo啊"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596020,"threadId":"2132046983951900672","offset":13,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596020,"threadId":"2132046983951900672","offset":14,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"那个是"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596021,"threadId":"2132046983951900672","offset":15,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"蓝色的对"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596021,"threadId":"2132046983951900672","offset":16,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"吧？不对"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596021,"threadId":"2132046983951900672","offset":17,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，等"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596021,"threadId":"2132046983951900672","offset":18,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"下"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596058,"threadId":"2132046983951900672","offset":19,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，腾讯文档的"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596058,"threadId":"2132046983951900672","offset":20,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"logo主"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596079,"threadId":"2132046983951900672","offset":21,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"色调"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596100,"threadId":"2132046983951900672","offset":22,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"是蓝色"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596121,"threadId":"2132046983951900672","offset":23,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"？"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596146,"threadId":"2132046983951900672","offset":24,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"不对"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596171,"threadId":"2132046983951900672","offset":25,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，看给的"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596191,"threadId":"2132046983951900672","offset":26,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"链接"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596212,"threadId":"2132046983951900672","offset":27,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"是logo"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596242,"threadId":"2132046983951900672","offset":28,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"_"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596260,"threadId":"2132046983951900672","offset":29,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"80@"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596282,"threadId":"2132046983951900672","offset":30,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"3x"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596305,"threadId":"2132046983951900672","offset":31,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，哦"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596326,"threadId":"2132046983951900672","offset":32,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"对"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596349,"threadId":"2132046983951900672","offset":33,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，腾讯"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596376,"threadId":"2132046983951900672","offset":34,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"文档的logo"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596396,"threadId":"2132046983951900672","offset":35,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"是蓝色的"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596420,"threadId":"2132046983951900672","offset":36,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，深"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596441,"threadId":"2132046983951900672","offset":37,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"蓝色对"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596464,"threadId":"2132046983951900672","offset":38,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"吧？不对"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596487,"threadId":"2132046983951900672","offset":39,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，等"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596511,"threadId":"2132046983951900672","offset":40,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"下"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596535,"threadId":"2132046983951900672","offset":41,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，要不要"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596558,"threadId":"2132046983951900672","offset":42,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"确认"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596582,"threadId":"2132046983951900672","offset":43,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"？不对"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596605,"threadId":"2132046983951900672","offset":44,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，用户"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596627,"threadId":"2132046983951900672","offset":45,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"要求只"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596654,"threadId":"2132046983951900672","offset":46,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"回答颜色"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596672,"threadId":"2132046983951900672","offset":47,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"词。"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596696,"threadId":"2132046983951900672","offset":48,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"哦对"}
+
+data: {"type":"CUSTOM","name":"heartbeat","value":null,"timestamp":1797154596709,"threadId":"2132046983951900672"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596722,"threadId":"2132046983951900672","offset":49,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，腾讯"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596741,"threadId":"2132046983951900672","offset":50,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"文档的logo"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596767,"threadId":"2132046983951900672","offset":51,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"主"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596787,"threadId":"2132046983951900672","offset":52,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"色是"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596818,"threadId":"2132046983951900672","offset":53,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"蓝色，"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596831,"threadId":"2132046983951900672","offset":54,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"准确"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596854,"threadId":"2132046983951900672","offset":55,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"来说是"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596876,"threadId":"2132046983951900672","offset":56,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"深"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596901,"threadId":"2132046983951900672","offset":57,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"蓝色？"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596922,"threadId":"2132046983951900672","offset":58,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"不对，"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596945,"threadId":"2132046983951900672","offset":59,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"等下看"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596967,"threadId":"2132046983951900672","offset":60,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"实际的"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154596995,"threadId":"2132046983951900672","offset":61,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597016,"threadId":"2132046983951900672","offset":62,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"哦"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597036,"threadId":"2132046983951900672","offset":63,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"对"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597057,"threadId":"2132046983951900672","offset":64,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，腾讯"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597079,"threadId":"2132046983951900672","offset":65,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"文档的logo是"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597103,"threadId":"2132046983951900672","offset":66,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"蓝色的，对"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597139,"threadId":"2132046983951900672","offset":67,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"吧？"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597147,"threadId":"2132046983951900672","offset":68,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"对"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597187,"threadId":"2132046983951900672","offset":69,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，应该是"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597196,"threadId":"2132046983951900672","offset":70,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"蓝色。等等，有没有"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597223,"threadId":"2132046983951900672","offset":71,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"可能是其他"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597245,"threadId":"2132046983951900672","offset":72,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"？不对"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597260,"threadId":"2132046983951900672","offset":73,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，腾讯"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597286,"threadId":"2132046983951900672","offset":74,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"文档的logo就是"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597307,"threadId":"2132046983951900672","offset":75,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"蓝色的，"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597331,"threadId":"2132046983951900672","offset":76,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"对吧？对"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597354,"threadId":"2132046983951900672","offset":77,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"，所以"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597376,"threadId":"2132046983951900672","offset":78,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"回答蓝色就行"}
+
+data: {"type":"REASONING_MESSAGE_CONTENT","timestamp":1797154597397,"threadId":"2132046983951900672","offset":79,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma","delta":"。"}
+
+data: {"type":"REASONING_MESSAGE_END","timestamp":1797154597422,"threadId":"2132046983951900672","offset":81,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"7n8cf1hkyffr7dubkxjhoh5mma"}
+
+data: {"type":"CUSTOM","timestamp":1797154597553,"threadId":"2132046983951900672","offset":82,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","name":"TURN_MODEL","value":{"model_id":"auto","response_model_id":"hy4-flash-free","response_model_name":""}}
+
+data: {"type":"CUSTOM","timestamp":1797154597553,"threadId":"2132046983951900672","offset":83,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","name":"SESSION_STATUS_UPDATE","value":{"status":"completed"}}
+
+data: {"type":"CUSTOM","timestamp":1797154597603,"threadId":"2132046983951900672","offset":84,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","name":"USAGE_UPDATE","value":{"cached_read_tokens":9216,"cached_write_tokens":0,"input_tokens":37486,"model_id":"auto","output_tokens":145,"size":256000,"used":37486}}
+
+data: {"type":"CUSTOM","timestamp":1797154597603,"threadId":"2132046983951900672","offset":86,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","name":"SESSION_STATUS_UPDATE","value":{"status":"completed"}}
+
+data: {"type":"TEXT_MESSAGE_START","timestamp":1797154597603,"threadId":"2132046983951900672","offset":81,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"tctps89a7pdw7e1jrz7g3qn9xh","role":"assistant"}
+
+data: {"type":"TEXT_MESSAGE_CONTENT","timestamp":1797154597603,"threadId":"2132046983951900672","offset":81,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"tctps89a7pdw7e1jrz7g3qn9xh","delta":"蓝色"}
+
+data: {"type":"TEXT_MESSAGE_END","timestamp":1797154597603,"threadId":"2132046983951900672","offset":86,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","messageId":"tctps89a7pdw7e1jrz7g3qn9xh"}
+
+data: {"type":"CUSTOM","timestamp":1797154598646,"threadId":"2132046983951900672","offset":86,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335","name":"CREDITS","value":{"points":0,"points_display":"0.00"}}
+
+data: {"type":"RUN_FINISHED","timestamp":1797154598651,"threadId":"2132046983951900672","offset":86,"epoch":"8a998674-7f19-4e8c-9ddd-95042df99335"}
+
