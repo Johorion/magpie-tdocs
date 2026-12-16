@@ -4,19 +4,44 @@ import { BASE_URL, NAME, USER_AGENT } from "./manifest.mjs"
 
 const RETCODE_STATUS = Object.freeze({
   11007: 400,
-  12100: 401,
   11510: 404,
   11607: 400,
+  12100: 401,
+  439902: 401,
+  439903: 403,
+  439904: 502,
+  439905: 400,
+  439906: 429,
+  439907: 402,
+  439923: 404,
+  439966: 400,
 })
 
 const RETCODE_TEXT = Object.freeze({
   11007: "非法请求",
-  12100: "尚未登录",
   11510: "runtime not found",
   11607: "messages is required",
+  12100: "尚未登录",
+  439902: "登录已失效,请重新登录后重试",
+  439903: "没有该会话的访问权限",
+  439904: "获取登录凭证失败,请稍后重试",
+  439905: "请求参数有误,请检查后重试",
+  439906: "操作过于频繁,请稍后再试",
+  439907: "用户积分不足，无法执行操作",
+  439923: "所选模型不存在或未开放",
+  439966: "对话内容超出模型上限",
 })
 
-const SIGN_IN_EXPIRED_RETCODES = new Set([12100])
+const SIGN_IN_EXPIRED_RETCODES = new Set([12100, 439902])
+const SIGN_IN_KEPT_RETCODES = new Set([439907])
+
+const LOGIN_EXPIRED_EVIDENCE =
+  /12100|尚未登录|未登录|登录(?:已|状态)?(?:失效|过期)|请重新登录|登录态过期|session\s+(?:expired|invalid)|token\s+(?:expired|invalid)|invalid\s+(?:token|session|cookie)|authentication required/i
+
+export function hasLoginExpiredEvidence(payload, text = "") {
+  const source = text || (payload == null ? "" : typeof payload === "string" ? payload : JSON.stringify(payload))
+  return LOGIN_EXPIRED_EVIDENCE.test(String(source ?? ""))
+}
 
 export class UpstreamError extends Error {
   constructor(message, { status = 502, retcode = null, signIn = "" } = {}) {
@@ -134,7 +159,7 @@ export function businessErrorOf(payload) {
     retcode,
     status,
     message: status === 502 && upstreamMessage ? `retcode ${retcode}：${upstreamMessage}` : message,
-    signIn: SIGN_IN_EXPIRED_RETCODES.has(retcode) ? "expired" : "",
+    signIn: SIGN_IN_EXPIRED_RETCODES.has(retcode) ? "expired" : SIGN_IN_KEPT_RETCODES.has(retcode) ? "kept" : "",
   }
 }
 
@@ -161,7 +186,13 @@ export async function checkJsonResponse(response) {
   if (!response.ok) {
     const snippet = text.trim().slice(0, 300)
     const message = snippet ? `${NAME} 返回 HTTP ${response.status}：${snippet}` : `${NAME} 返回 HTTP ${response.status}`
-    throw new UpstreamError(message, { status: response.status, signIn: response.status === 401 ? "kept" : "" })
+    const signIn =
+      response.status === 401 && hasLoginExpiredEvidence(payload, text)
+        ? "expired"
+        : response.status === 402
+          ? "kept"
+          : ""
+    throw new UpstreamError(message, { status: response.status, signIn })
   }
   const business = businessErrorOf(payload)
   if (business) throw new UpstreamError(business.message, business)

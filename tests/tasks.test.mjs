@@ -160,7 +160,7 @@ test("taskResultMessage 无待办显示今日已领与 0 点重置，有完成�
   assert.match(finished, /今日累计 60 积分/)
 })
 
-test("checkin 有新增积分返回 claimed，无待办返回 done，接口失败抛错", async () => {
+test("checkin 有新增积分或今日已领返回 claimed，接口失败抛错", async () => {
   let listCalls = 0
   const successFetch = async (url, init) => {
     const path = new URL(String(url)).pathname
@@ -189,7 +189,8 @@ test("checkin 有新增积分返回 claimed，无待办返回 done，接口失�
   }
   const donePlugin = await TdocsPlugin({}, { fetch: noPendingFetch })
   const done = await donePlugin.auth.checkin(authOf)
-  assert.equal(done.outcome, "done")
+  assert.equal(done.outcome, "claimed")
+  assert.equal(done.credit, 30)
   assert.equal(done.message, "今日任务已完成，已领 30 积分（每日 0 点重置）")
 
   const failingFetch = async () => {

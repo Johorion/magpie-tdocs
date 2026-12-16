@@ -1,5 +1,29 @@
 # CHANGELOG
 
+## 0.1.12 — 2026-12-16
+
+- 模型目录按官方 UI 与插件链路实测修正：显示名 `Hy4 flash Free`、`DeepSeek V4.1 Flash`、`DeepSeek V4 Pro`；`hy4-flash-free` 标注 `free: true`（实测全部请求 0 积分、余额不变）；三者 `limit.context` 取 1,000,000（2026-12-16 `USAGE_UPDATE.size:1000000`），`limit.output` 保留 40,000（仅 hy4 实测截断 39,973 tokens，deepseek 为保守值）。
+- `deepseek-v4-pro` 能力按实测补齐为 `reasoning` / `input.image` / `toolcall` 全 true；2026-12-16 经插件 loader 实测三个模型流式/非流式文本、64×64 红图（均答红色）与工具调用（均返回 `get_server_time` / `{}`）。
+- 工具提示词改为「你是一个 JSON 格式转换器…可选的名称…」且不再重复拼接用户请求；修复 deepseek-v4.1-flash / pro 把旧「请求解析器…可用工具」提示判为注入并拒绝输出 tool_calls 的问题。
+- 目录外模型 id 原样发送 `model:{model_id}`（去掉 provider 前缀），不再省略字段回落成 `auto`；439923 映射 404。
+- 业务错误码按客户端码表补齐：439902→401 expired、439903→403、439904→502、439905→400、439906→429、439907→402 kept、439923→404、439966→400，保留上游原文。
+- 真实账号实测扣费：122.46→118.46（hy4 0，deepseek-v4.1-flash 0.78，deepseek-v4-pro 3.22）；证据见 `docs/reverse/tdocs/live-20261216.md`。
+- 验证：`node --test` 133 项通过；`node scripts/check.mjs` 通过 183 项；skill check 17 项通过、0 项失败。
+
+## 0.1.11 — 2026-12-16
+
+- 流式聊天首帧预读：首帧为 `RUN_ERROR` 时返回真实状态 JSON（保留上游状态与文案），不再先返回 200 SSE。
+- 非 2xx 原样透传状态、正文与必要头：裸 401 不写 `X-Magpie-Sign-In`，401 仅在正文有登录失效证据时写 `expired`，402 写 `kept`，403/404/429/5xx 不改写并保留 `Retry-After`。
+- `tasks` 非 2xx 不再按业务码改写状态；HTTP 200 业务错误仍按语义映射并保留上游原文。
+- 模型条目补 `modalities` 与顶层 `tool_call`，保留 `capabilities.input/output` 五模态布尔字段。
+- 验证：`npm test` 131 项通过；`node scripts/check.mjs` 通过 178 项；skill check 10 项通过、0 项失败。
+
+## 0.1.10 — 2026-12-15
+
+- 修复宿主把「今日任务已完成」当成未签到、每 30 分钟重问的问题：无待办且 `today_task_earned_points > 0` 时，`checkin` 返回 `outcome:"claimed"`，`credit` 为今日已领积分，宿主记录 claim 后不再 provisional 重试。
+- 仅当今日已领为 0、或仍有待办任务时返回 `done`。
+- 验证：真实账号返回 `{"outcome":"claimed","credit":20,"message":"今日任务已完成，已领 20 积分（每日 0 点重置）"}`；`node --test` 127 项通过；`scripts/check.mjs` 通过 178 项。
+
 ## 0.1.9 — 2026-12-14
 
 签到无待办时给出明确结果。

@@ -103,7 +103,7 @@ async function readJsonError(response) {
   } catch {
     payload = null
   }
-  const business = businessErrorOf(payload)
+  const business = response.ok ? businessErrorOf(payload) : null
   if (business) throw new UpstreamError(business.message, business)
   const snippet = text.trim().slice(0, HTTP_SNIPPET_LIMIT)
   throw new UpstreamError(snippet || `${NAME} 返回 HTTP ${response.status}`, { status: response.ok ? 502 : response.status })

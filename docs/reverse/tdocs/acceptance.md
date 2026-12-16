@@ -12,7 +12,7 @@
 | 5 | 登录 | 浏览器登录在前；按渠道能力给方式 | 完成并实测：唯一入口 `https://docs.qq.com/desktop`（200，0 跳转），微信扫码 44 秒通过；`DOC_SID`+`SID`+`uid`+`uid_key` 均在；`user_info` retcode=0。受控 Chrome 一次性 profile，`Storage.getCookies`，窗口四路径回收，关窗 3 次 strike。`/login.html`（302 到移动端页）与首页不用 | login.mjs:6、32、87、143；live.md §2、§3 |
 | 6 | 并发 | 有接口值或实测阶梯；无依据不写 | 上游无并发字段，不写 maxConcurrency | protocol.md §6、account.md |
 | 7 | 首行 | 先判定是否用户可改；不可改且有来源才设置 | 上游 system prompt 在服务端，包内无来源；按「未核实不写」不设置 | protocol.md §6.3 |
-| 8 | 模型 | 全量枚举；可调用性实测；能力有声明按声明 | chat 实测 6 轮全通，`TURN_MODEL` 实测 `auto` → `hy4-flash-free`。推理实测支持。工具：服务端 Terminal 实测；agent tools 原生不接受；伪装 <tool_call> 被拒；改为「请求解析器」话术后，经 magpie 网关实测非流式 tool_calls、流式 delta.tool_calls、工具结果往返全部通过。0.1.1 起每次请求带一次性 `request_id`，只解析整段 JSON 或标签且 id 匹配。图片实测支持（上传 + XML 内联，服务端工具识别）；视频内容理解实测支持（XML + 服务端工具，约 100 秒）；在线文档附件实测支持（`online_doc` part + `get_content` 工具，约 39 秒），但宿主不传文件字节，插件无法构造。视频生成不支持。0.1.2 起单入口 id/显示名均为 `hy4-flash-free`；上下文实测边界 1700018 字符通过、1710018 字符起 `RUN_ERROR 439966 对话内容超出模型上限`，取 1000000；输出 400 个对象 39973 tokens 截断、300 个对象 31607 tokens 完整结束。0.1.3 起增加 `deepseek-v4.1-flash` 固定条目：`model:{model_id}` 实测可固定，短请求 0.04 积分；hy4 走 `auto`；`model_id`/`model_key`/`agent_id`/`channel_id`/`scene`/`task_type`/params/runtimes/session_settings 均无效（live2.md §11）。0.1.4 确认没有模型列表接口；新增 `deepseek-v4-pro`（短请求 6.27 积分，只声明文本能力）；0.1.5 补测 `deepseek-v4.1`/`deepseek-v4-flash`/`hy4`/`hy4-flash`/`hunyuan-turbos`/`hunyuan-2.0` 全部 439923、0 积分；最终 3 个可用 id（live2.md §12）。短对话积分 0，长上下文请求按上游积分扣费 | live2.md §3.1、§10、§11、§12；插件链路实测；src/chat.mjs、src/models.mjs |
+| 8 | 模型 | 全量枚举；可调用性实测；能力有声明按声明 | 2026-12-16 经插件 loader 实测三个模型（`live-20261216.md`）：`hy4-flash-free`（Hy4 flash Free，`free:true`，1M/40k，reasoning/image/toolcall 全 true，积分 0）、`deepseek-v4.1-flash`（DeepSeek V4.1 Flash，1M/40k，全 true，有扣费）、`deepseek-v4-pro`（DeepSeek V4 Pro，1M/40k，reasoning/image/toolcall 全 true，有扣费）。三模型流式/非流式文本、64×64 红图（均答红色）、工具（`get_server_time`/`{}`、`finish_reason:"tool_calls"`）均通过；`USAGE_UPDATE.size` 均为 1000000；余额 122.46→118.46（hy4 0、ds41 0.78、pro 3.22）。旧「请求解析器…可用工具」提示词被 deepseek 当注入拒绝，已改「JSON 格式转换器」且不重复用户正文；目录外模型 id 原样发 `model_id`。hy4 上下文边界 1700018 字符通过/1710018 起 439966，输出 39973 tokens 截断，40k 档；pro 上下文边界/输出未压测，取 `size:1000000` 与 40k 保守值。官方 UI 截图与小程序源码核对：小程序无模型目录/能力/限额/免费标记静态表（只有埋点 modelId/ASR model type）；显示名取官方 UI | live2.md §3.1、§10、§11、§12；live-20261216.md；插件链路实测；src/chat.mjs、src/models.mjs |
 | 9 | 额度 | 每个单位一个窗口；按 8.2 判定表 | 实测：任务池 60.00（20.00 将过期）、会员池 0、扩容包 0、Buddy One 未绑定、合并口径关闭。有发放量输出 amount/limit/used 与 marker；无发放量非零余额只出余额窗口；不伪造 used | live.md §4；quota.mjs:3-87 |
 | 10 | 订阅 | plan 来自真实接口 | 实测 `vip_level=1`（免费版）。官方名：1 免费版、2 文档会员、3 文档超级会员、4 文档超级会员Plus、5 不可用（包内文案实证）。`vip.vip_level` 与 `vipcenter` 为准，`vip_info.vip_level` 为 0 不用 | live.md §4；quota.md §3.1；quota.mjs:9-16 |
 | 11 | 原生对齐 | 14 节 11 维全部有结论 | 完成：11 维表，结论用 已对齐/不适用/宿主限制/未对齐；传输层、流式输出、会话生命周期为已对齐（实测） | docs/parity.md |
@@ -21,7 +21,7 @@
 | 14 | 测试 | 单元 + check + 冒烟全过 | 完成：`node --test` 115 项、`node scripts/check.mjs` 169 项、`node -e import`、假 fetch 冒烟全过 | tests/、scripts/check.mjs |
 | 15 | 属性测试 | 每个已修 bug 一条不变量，随机 ≥500 例 | 完成：8 条不变量，各 600 例 | tests/property.test.mjs |
 | 16 | 交付 | worktree 改，沙箱测，无未跟踪文件；README/CHANGELOG/docs | 完成：worktree `impl` 合并回主树；README 固定章节、CHANGELOG 0.1.0、parity/reconcile/audit 齐全。未推送（用户未要求） | 主树提交、README.md、CHANGELOG.md |
-| 17 | 多账号与回退 | 导入枚举全部账号；状态码原样；200+业务错误转码 | 单渠道无文件导入；浏览器登录可多账号，`accountId` 用 nick、`uid` 用 tinyid。实测补 12100→401+expired、11510→404、11607→400、11007→400 原文；4399xx 未实测一律 502 保留原文，不标登录失效；非 2xx 原样透传；裸 401 标 kept | http.mjs:4-25、132-176 |
+| 17 | 多账号与回退 | 导入枚举全部账号；状态码原样；200+业务错误转码 | 单渠道无文件导入；浏览器登录可多账号，`accountId` 用 nick、`uid` 用 tinyid。实测 12100→401+expired、11510→404、11607→400、11007→400 原文、439923→404、439966→400；439902→401 expired、439903→403、439904→502、439905→400、439906→429、439907→402 kept 按客户端码表实现并保留原文；非 2xx 原样透传；裸 401 不加头 | http.mjs:5-36、151-200 |
 | 18 | 分工 | 写码与逆向都由子智能体完成 | 逆向 A/B、实测 D/H、实现 E、审计 F 全部子代理；主对话只验收与文档 | — |
 | 19 | 导出账号 | provider ≤ 4 个时每家 1 个导出按钮 | 完成：单 provider 1 个按钮；文件 `magpie-tdocs-accounts-<时间戳>.json`，0600，消息含路径与凭据提示 | export-accounts.mjs:100-143 |
 
@@ -37,7 +37,7 @@
 4. ~~history/readstream~~：已实测；已完成 thread 的 readstream 回放历史 + HISTORY_END；进行中 run 的增量 cursor 未测。
 5. ~~单轮积分成本~~：实测 0 点（hy4-flash-free）；余额 60.00→96.94 来自任务积分。
 6. ~~视频输入~~：已实测支持（XML + 服务端工具链）；插件只在文本里内联 URL，不单独实现。
-7. ~~439902–439907~~：未触发；实测到 12100/11510/11607，已补映射。4399xx 保持原码原文透传（502），不再标登录失效。
+7. ~~439902–439907~~：2026-12-16 按 `captures/error-codes.json` 客户端码表映射（439902→401 expired、439903→403、439904→502、439905→400、439906→429、439907→402 kept）；真实账号未触发这些码，实测到的是 12100/11510/11607/11007/439923/439966。
 8. ~~agent tools 原生接受度~~：已实测不接受；改用提示词模拟并验证往返。
 
 ## 纠正台账（2026-12-13）
@@ -62,3 +62,15 @@
 | 实现 | `auth.checkin` 每日自动跑；卡片动作「立即做任务」手动触发；未知 task_id 跳过；单任务失败不中断 |
 | 超时 | PPT 任务 300 秒；其余 120 秒 |
 | 测试 | `tests/tasks.test.mjs` 7 项，全套 126 项通过 |
+
+## 2026-12-16 三模型复核
+
+| 项 | 结果 |
+|---|---|
+| 模型与免费 | `hy4-flash-free`（Hy4 flash Free，free）全部 0 积分；`deepseek-v4.1-flash`、`deepseek-v4-pro` 按量扣费，显示名取官方 UI |
+| 可用性 | 三模型流式/非流式文本 200，返回 `model` 为请求 id；pro 文本未输出 reasoning，但红图轮返回 reasoning 1103 字 |
+| 工具 | 新「JSON 格式转换器」提示词三模型流式/非流式均 `get_server_time` / `{}` / `finish_reason:"tool_calls"`；旧提示词被 deepseek 判注入拒绝 |
+| 图片 | 64×64 红图 data URL 上传后三模型均答「红色」 |
+| 上下文/限额 | 三模型 `USAGE_UPDATE.size:1000000`；hy4/deepseek-v4.1 边界实测 1M；pro 与输出上限未压测，输出 40000 为保守档 |
+| 计费 | 任务积分 122.46→118.46（hy4 0、ds41 0.78、pro 3.22），证据 `live-20261216.md`、`captures/live-20261216-summary.json` |
+| 错误映射 | 439923→404、439966→400、439902→401 expired、439903→403、439905→400、439906→429、439907→402 kept、439904→502；未知模型原样发上游 |

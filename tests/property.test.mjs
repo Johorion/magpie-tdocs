@@ -1,7 +1,7 @@
 import test from "node:test"
 import assert from "node:assert/strict"
 import { buildCookieHeader, businessErrorOf, generateXsrf, parseCookiePairs } from "../src/http.mjs"
-import { buildPrompt, _internal } from "../src/chat.mjs"
+import { buildPrompt, chatResponse, _internal } from "../src/chat.mjs"
 import { balanceTextOf, quotaWindowsOf } from "../src/quota.mjs"
 
 const ITERATIONS = 600
@@ -192,19 +192,47 @@ test("不变量：合并口径可用且非空时才用合并余额", () => {
 
 test("不变量：已知业务错误码映射到固定 HTTP 状态", () => {
   const random = createRandom(31)
-  const table = { 11007: 400, 12100: 401, 11510: 404, 11607: 400 }
-  const unverified = [439902, 439903, 439904, 439905, 439906, 439907]
-  const expiredCodes = new Set([12100])
-  const codes = [...Object.keys(table).map(Number), ...unverified]
+  const table = {
+    11007: 400,
+    11510: 404,
+    11607: 400,
+    12100: 401,
+    439902: 401,
+    439903: 403,
+    439904: 502,
+    439905: 400,
+    439906: 429,
+    439907: 402,
+    439923: 404,
+    439966: 400,
+  }
+  const text = {
+    11007: "非法请求",
+    11510: "runtime not found",
+    11607: "messages is required",
+    12100: "尚未登录",
+    439902: "登录已失效,请重新登录后重试",
+    439903: "没有该会话的访问权限",
+    439904: "获取登录凭证失败,请稍后重试",
+    439905: "请求参数有误,请检查后重试",
+    439906: "操作过于频繁,请稍后再试",
+    439907: "用户积分不足，无法执行操作",
+    439923: "所选模型不存在或未开放",
+    439966: "对话内容超出模型上限",
+  }
+  const keepCodes = new Set([439907])
+  const expiredCodes = new Set([12100, 439902])
+  const codes = Object.keys(table).map(Number)
   for (let round = 0; round < ITERATIONS; round += 1) {
     const retcode = pick(random, codes)
     const message = random() < 0.5 ? "" : `msg${Math.floor(random() * 10)}`
     const error = businessErrorOf({ retcode, msg: message })
-    assert.equal(error.status, unverified.includes(retcode) ? 502 : table[retcode])
+    assert.equal(error.status, table[retcode])
     assert.equal(error.retcode, retcode)
-    assert.equal(error.signIn, expiredCodes.has(retcode) ? "expired" : "")
+    const expectedSignIn = expiredCodes.has(retcode) ? "expired" : keepCodes.has(retcode) ? "kept" : ""
+    assert.equal(error.signIn, expectedSignIn)
     if (message) assert.ok(error.message.endsWith(message))
-    else assert.equal(error.message, unverified.includes(retcode) ? `retcode ${retcode}` : { 11007: "非法请求", 12100: "尚未登录", 11510: "runtime not found", 11607: "messages is required" }[retcode])
+    else assert.equal(error.message, text[retcode])
   }
 })
 
@@ -225,6 +253,37 @@ test("不变量：不含 <tool_call> 的文本经解析器原样输出", () => {
     events.push(...parser.end())
     assert.equal(events.filter((event) => event.type === "text").map((event) => event.text).join(""), text, `round ${round}`)
     assert.equal(events.some((event) => event.type === "tool_call"), false)
+  }
+})
+
+test("不变量：目录外模型 id 原样发给上游，不改写成本地默认模型", async () => {
+  const random = createRandom(20261216)
+  const prompt = {
+    type: "function",
+    function: { name: "read_file", description: "读取文件", parameters: { type: "object", properties: {} } },
+  }
+  for (let round = 0; round < ITERATIONS; round += 1) {
+    const prefixed = random() < 0.5
+    const id = `m${round}_${randomHex(random, 6)}`
+    const asked = prefixed ? `tdocs/${id}` : id
+    let sent = null
+    const fetchImpl = async (_url, init) => {
+      sent = JSON.parse(init.body)
+      return new Response('data: {"type":"TEXT_MESSAGE_CONTENT","delta":"ok"}\n\ndata: {"type":"RUN_FINISHED"}\n\n', {
+        status: 200,
+        headers: { "content-type": "text/event-stream" },
+      })
+    }
+    const response = await chatResponse({
+      credential: { cookie: "TOK=0123456789abcdef" },
+      body: { model: asked, stream: false, messages: [{ role: "user", content: "hi" }] },
+      fetchImpl,
+    })
+    await response.text()
+    assert.deepEqual(sent.model, { model_id: id }, `round ${round}`)
+    const built = await buildPrompt([{ role: "user", content: `请求${round}` }], { tools: [prompt] })
+    assert.equal(built.prompt.split(`用户请求：请求${round}`).length - 1, 1, `round ${round}`)
+    assert.ok(built.prompt.startsWith("你是一个 JSON 格式转换器。"), `round ${round}`)
   }
 })
 

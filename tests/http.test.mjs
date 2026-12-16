@@ -43,12 +43,14 @@ test("generateXsrf 生成 8 位小写 hex", () => {
 
 test("业务错误码映射", () => {
   const cases = [
-    [439902, 502],
-    [439903, 502],
+    [439902, 401],
+    [439903, 403],
     [439904, 502],
-    [439905, 502],
-    [439906, 502],
-    [439907, 502],
+    [439905, 400],
+    [439906, 429],
+    [439907, 402],
+    [439923, 404],
+    [439966, 400],
     [11007, 400],
     [12100, 401],
     [11510, 404],
@@ -80,21 +82,34 @@ test("11007 映射 400 且用上游原文，不带 signIn", () => {
   assert.equal(illegal.status, 400)
   assert.equal(illegal.message, "非法请求")
   assert.equal(illegal.signIn, "")
-  const unverified = businessErrorOf({ retcode: 439907 })
-  assert.equal(unverified.status, 502)
-  assert.equal(unverified.signIn, "")
-  assert.equal(unverified.message, "retcode 439907")
+  const quota = businessErrorOf({ retcode: 439907 })
+  assert.equal(quota.status, 402)
+  assert.equal(quota.signIn, "kept")
+  assert.equal(quota.message, "用户积分不足，无法执行操作")
 })
 
-test("只有实测的 12100 标记登录失效，4399xx 未实测按 502 透传", () => {
-  const notLoggedIn = businessErrorOf({ retcode: 12100, msg: "" })
-  assert.equal(notLoggedIn.status, 401)
-  assert.equal(notLoggedIn.signIn, "expired")
-  for (const retcode of [439902, 439904, 439906]) {
-    const error = businessErrorOf({ retcode, msg: "" })
-    assert.equal(error.status, 502)
+test("439902 标记登录失效，439903/439905/439906 按客户端业务码映射", () => {
+  const expired = businessErrorOf({ retcode: 439902, msg: "登录已失效" })
+  assert.equal(expired.status, 401)
+  assert.equal(expired.signIn, "expired")
+  assert.equal(expired.message, "登录已失效")
+  const cases = [
+    [439903, 403, "没有该会话的访问权限"],
+    [439905, 400, "请求参数有误,请检查后重试"],
+    [439906, 429, "操作过于频繁,请稍后再试"],
+    [439923, 404, "所选模型不存在或未开放"],
+    [439966, 400, "对话内容超出模型上限"],
+  ]
+  for (const [retcode, status, message] of cases) {
+    const error = businessErrorOf({ retcode, msg: message })
+    assert.equal(error.status, status)
+    assert.equal(error.message, message)
     assert.equal(error.signIn, "")
   }
+  const tokenFailure = businessErrorOf({ retcode: 439904, msg: "" })
+  assert.equal(tokenFailure.status, 502)
+  assert.equal(tokenFailure.signIn, "")
+  assert.equal(tokenFailure.message, "获取登录凭证失败,请稍后重试")
 })
 
 test("checkJsonResponse 对非 2xx 保留上游原文前 300 字符", async () => {

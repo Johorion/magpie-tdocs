@@ -2,7 +2,9 @@
 
 审计日期：2026-12-13。
 审计对象：`D:\AI\magpie\magpie-tdocs\.agents\worktrees\model-catalog`。
-审计依据：`docs/reverse/tdocs/` 的 protocol.md、account.md、quota.md、live.md、acceptance.md、endpoints.json、endpoints-account.json、captures/；`D:\AI\magpie\magpie-notion\` 同机插件骨架；本机 magpie 0.1.6343；`magpie-plugin-dev` skill。
+审计依据：`docs/reverse/tdocs/` 的 protocol.md、account.md、quota.md、live.md、live-20261216.md、acceptance.md、endpoints.json、endpoints-account.json、captures/；`D:\AI\magpie\magpie-notion\` 同机插件骨架；本机 magpie 0.1.6343；`magpie-plugin-dev` skill。
+
+增量复核：2026-12-16（`docs/reverse/tdocs/live-20261216.md`）。模型显示名/free/limit/能力、工具提示词、目录外模型透传、4399xx 错误映射已更新，见下文第 20–25 条修复与剩余风险。
 
 ## 一、19 项验收表逐项核对
 
@@ -15,16 +17,16 @@
 | 5 | 登录：唯一入口、一次性 profile、四路径回收、3 次 strike、不冒充 keyless | 满足 | `src/login.mjs:6`（唯一入口）；`:10-12`（600 秒、3 次、1000ms）；`:87-136`（轮询与关窗）；`:107`、`:112`（strike）；`:143-189`（try/finally 回收）；`:152`（一次性 profile 前缀）；`live.md:15-18`（扫码登录实测） | 轮询从 1500ms 改为 1000ms；profile 前缀改为由清单 provider id 派生 |
 | 6 | 并发：有依据才写 | 满足 | `package.json` 无 `maxConcurrency`；`scripts/check.mjs:34` 断言 | 无 |
 | 7 | 首行：先判定是否用户可改 | 满足 | `package.json:37-39` `systemPrompt.source` 写「未核实；服务端人设，小程序包内无提示词来源」；protocol.md §6.3 | 无 |
-| 8 | 模型：对象、键是 id、多入口、limit、能力保守 | 满足（2026-12-13 插件链路实测） | `src/models.mjs:1-33`；`src/chat.mjs:619-637`；`scripts/check.mjs:96-111`；`live2.md:332-595`（`TURN_MODEL`、候选、上下文、输出、视觉、工具实测） | 0.1.2 改为上游实际 id；0.1.3 增加 `deepseek-v4.1-flash`；0.1.4 增加 `deepseek-v4-pro`（文本保守能力，300000/40000）；0.1.5 补测 6 个候选均 439923，模型清单不变 |
+| 8 | 模型：对象、键是 id、多入口、limit、能力按实测 | 满足（2026-12-16 插件链路实测） | `src/models.mjs:1-35`；`scripts/check.mjs:97-120`；`live-20261216.md` | 0.1.12 修正显示名/free/limit/能力：Hy4 flash Free（free、1M、40k）、DeepSeek V4.1 Flash（1M、40k）、DeepSeek V4 Pro（1M、40k，reasoning/image/toolcall 均 true）；三个模型流式/非流式/工具/图片实测 |
 | 9 | 额度：白名单字段、无余额不输出空窗口、不伪造 used、balance/balanceText | 满足 | `src/quota.mjs:1-87`；`live.md:169-207`（实测任务池 60.00、会员/扩容包 0、合并口径关闭）；`src/quota.mjs:44-53`（used 由发放量与剩余反推） | 修复 0 剩余但有发放量时不输出条、加 marker、加 unit、合并口径按 available 判定、千分位归一 |
 | 10 | 订阅：plan 来自真实接口 | 满足 | `src/quota.mjs:9-16`、`:94-110`；`live.md:156-165`（`vip_level=1`） | 套餐名改为官方文案：免费版、文档会员、文档超级会员、文档超级会员Plus、不可用 |
 | 11 | 原生对齐：11 维 | 满足 | `docs/parity.md:7-17`（11 维，四值 已对齐/不适用/宿主限制/未对齐，每行带协议章节） | 本轮重写 parity |
 | 12 | 性能：分段基线、本地开销数字 | 满足 | `docs/parity.md:32-40`（导入 16.4 ms、构造 0.29 ms、models 0.37 µs、40 条 prompt 3.54 µs、SSE 106.4 MB/s、额度 1.05 µs）；上游分段未实测 | 本轮实测并写入 |
 | 13 | 代码：渠道名/官网/首行/图标只在清单、无死代码、对账表 | 满足 | `src/manifest.mjs:5-13`；`src/config.mjs:1-9`；`docs/reverse/tdocs/reconcile.md:5-31`（23 条） | 删除未用端点常量、未用导出；登录域名/会话头/模型 id 改为清单派生 |
-| 14 | 测试：单元 + check + 冒烟全过 | 满足 | `node --test` 115 项通过；`node scripts/check.mjs` 169 项通过；假 fetch 冒烟通过 | 本轮补 401/402/503、中止单次 cancel、非文本 part 用例 |
-| 15 | 属性测试：每个已修 bug 一条不变量，≥500 例 | 满足 | `tests/property.test.mjs:7`（600 例）；7 条不变量 | 新增合并口径不变量 |
+| 14 | 测试：单元 + check + 冒烟全过 | 满足 | 2026-12-16：`node --test` 133 项通过；`node scripts/check.mjs` 183 项通过；假 fetch 冒烟通过 | 补未知模型、提示词、错误码与模型目录用例 |
+| 15 | 属性测试：每个已修 bug 一条不变量，≥500 例 | 满足 | `tests/property.test.mjs` 共 9 条不变量，各 600 例 | 新增未知模型透传与提示词不重复用户文本 |
 | 16 | 交付：worktree 改、沙箱测、无未跟踪文件、文档齐全 | 满足 | 本 worktree；`git status --short` 无 `??`；README/CHANGELOG/parity/reconcile/audit | 本轮提交 worktree |
-| 17 | 多账号与回退：状态码原样、200+业务转码 | 满足 | `src/http.mjs:4-25`、`:132-176`；`src/chat.mjs:351`、`:430`；`index.mjs:79-108` | 删除无证据的 439902/439903 自动重试；裸 401/402 加 `kept`；非 2xx 原对象透传 |
+| 17 | 多账号与回退：状态码原样、200+业务转码 | 满足 | `src/http.mjs:5-36`、`:176-205`；`src/chat.mjs:656-670`；`index.mjs:96-124` | 0.1.12 补齐 439902→401 expired、439903→403、439904→502、439905→400、439906→429、439907→402 kept、439923→404、439966→400；未知模型原样发上游；裸 401 不加头；非 2xx 原对象透传 |
 | 18 | 分工：写码与逆向由子智能体完成 | 满足 | 逆向 A/B/C/D 记录见 acceptance.md 第 18 行；本轮由独立审计员复核 | 无 |
 | 19 | 导出账号：按钮、文件名、0600、消息、无账号提示 | 满足 | `index.mjs:29-32`、`:110-112`；`src/export-accounts.mjs:5-16`、`:100-143`、`:119`（文件名 `magpie-tdocs-accounts-<时间戳>.json`） | 恢复与 magpie-notion 字节一致的共享模块，文件名带 provider id |
 
@@ -58,7 +60,7 @@
 
 | 文案 | 位置 | 分类 |
 |---|---|---|
-| 439902/439903/439904/439905/439906/439907 六条中文 | `src/http.mjs:14-22` | 上游原文（protocol.md §4.6，`74.js:3914-3919`） |
+| 439902/439903/439904/439905/439906/439907/439923/439966 八条中文 | `src/http.mjs:20-31` | 上游原文（protocol.md §4.6，`74.js:3914-3919`；439923/439966 见 live2 §11/§10） |
 | 11007「非法请求」 | `src/http.mjs:21`、`src/chat.mjs:365` | 上游原文（live.md §7） |
 | 「服务暂时不可用,请稍后重试」 | `src/chat.mjs:184` | 上游客户端文案（protocol.md §4.6，`74.js:18722-18745`） |
 | 「登录状态不可用，请重新登录（本地策略）」「未登录（本地策略）」 | `index.mjs:84`、`:87` | 本地策略 |
@@ -92,7 +94,7 @@
 
 ## 六、逆向对账抽查
 
-`docs/reverse/tdocs/reconcile.md` 共 23 条结论、45 个 `文件:行号` 锚点。用脚本逐条读取锚点行，结果：45 个全部命中，0 个空行。本轮抽查覆盖第 1–23 行，重点 15 个：
+2026-12-13 审计时 `docs/reverse/tdocs/reconcile.md` 共 23 条结论、45 个 `文件:行号` 锚点；2026-12-16 增量复核后共 27 条（新增 34–37）并更新锚点。下表为 2026-12-13 抽查记录，当前以 `reconcile.md` 为准：
 
 | 对账行 | 锚点 | 命中内容 |
 |---|---|---|
@@ -126,8 +128,8 @@
 
 | 命令 | 结果 |
 |---|---|
-| `node --test` | 115 项通过，0 失败 |
-| `node scripts/check.mjs` | 通过 161 · 失败 0 |
+| `node --test` | 133 项通过，0 失败（2026-12-16） |
+| `node scripts/check.mjs` | 通过 183 · 失败 0（2026-12-16） |
 | `node -e "import('./index.mjs').then(...)"` | `default: function`、`_internal: object` |
 | 假 fetch 冒烟 | 上游路径 `/api/v6/agentgateway/chat`、`thread_id=""`、`text="冒烟"`、`channel="home"`；返回 4 帧，含 `delta.content`、`delta.reasoning_content`、`finish_reason:"stop"`、`data: [DONE]` |
 | `sha256sum src/browser-runtime.mjs` | `87d7d1eb…f93305`，与 `magpie-notion/src/browser-runtime.mjs` 一致 |
@@ -137,11 +139,11 @@
 
 | 文档 | 检查 | 结论 |
 |---|---|---|
-| README | 能力、使用、模型与计费、已知限制、测试、许可齐全；57 行 ≤80；引用逆向产物 | 满足 |
-| CHANGELOG | 仅 0.1.0；21 行 ≤60；写改了什么与验证 | 满足 |
+| README | 能力、使用、模型与计费、已知限制、许可齐全；32 行 ≤40；引用逆向产物 | 满足 |
+| CHANGELOG | 0.1.12 每版 ≤60 行；写改了什么与验证 | 满足 |
 | parity.md | 11 维；四值；45 行 ≤45；每行带协议章节 | 满足 |
-| reconcile.md | 23 条；覆盖聊天、登录、额度、套餐、错误、附件、续读、会话管理 | 满足 |
-| acceptance.md | 19 行改为实际状态与证据；待实测项只保留第 8 行相关 | 满足 |
+| reconcile.md | 27 条（含 2026-12-16 增量）；覆盖聊天、登录、额度、套餐、错误、附件、模型、工具与会话管理 | 满足 |
+| acceptance.md | 19 行 + 2026-12-16 三模型复核；未实测项已列出 | 满足 |
 
 ## 九、共享模块
 
@@ -162,7 +164,9 @@
 | `buildPrompt` 以最后一条 user 结尾并正确判断历史 | prompt 拼接 | 600 |
 | 额度窗口按发放量与剩余量判定余额窗口或已用条 | 0 剩余不输出条、used/marker | 600 |
 | 合并口径可用且非空才用合并余额 | 合并余额误用 | 600 |
-| 已知业务错误码映射到固定 HTTP 状态 | 错误码映射 | 600 |
+| 已知业务错误码映射到固定 HTTP 状态 | 错误码映射（含 4399xx 与 439923/439966） | 600 |
+| 目录外模型 id 原样发上游 | 未知模型被静默回落 auto | 600 |
+| 工具提示只出现一次且不重复 user 文本 | 旧提示词重复/注入被 deepseek 拒绝 | 600 |
 
 ## 修复清单
 
@@ -187,13 +191,19 @@
 | 17 | 0.1.3 增加 `deepseek-v4.1-flash` 条目与 `model:{model_id}` 映射 | 固定模型实测（live2.md §11） |
 | 18 | 0.1.4 增加 `deepseek-v4-pro` 条目；记录无模型列表接口与候选探测 | 候选探测；pro 按文本保守能力，余额不足未压测（live2.md §12） |
 | 19 | 0.1.5 补测 6 个候选均 439923，模型清单不变 | 候选表见 live2.md §12；0 积分 |
+| 20 | 0.1.12 模型显示名改官方 UI：Hy4 flash Free / DeepSeek V4.1 Flash / DeepSeek V4 Pro；hy4 标 `free: true` | 官方 UI 截图 + 插件链路实测 hy4 0 积分、余额不变 |
+| 21 | 三个模型 context 统一 1,000,000；pro 能力补 reasoning/image/toolcall=true | 2026-12-16 `USAGE_UPDATE.size:1000000`；pro 红图/工具/推理实测通过 |
+| 22 | 工具提示词改 JSON 格式转换器且不重复用户正文 | deepseek 把旧「请求解析器…可用工具」判注入拒绝；新提示三模型流式/非流式 tool_calls 通过 |
+| 23 | 目录外模型原样发 `model:{model_id}`；439923→404 | skill 4.4 第 9 条；不再静默回落 auto |
+| 24 | 439902–439907、439923、439966 业务码映射 | protocol.md §4.6 客户端码表 + 实测 439923/439966；保留上游原文 |
+| 25 | 新增 live-20261216.md / captures/live-20261216-summary.json；测试 133 项、check 183 项 | 真实账号 122.46→118.46 全链路证据 |
 
 ## 剩余风险与未实测项
 
 | # | 项 | 说明 |
 |---|---|---|
 | 1 | chat 成功路径、SSE 真实帧、thread 复用、cancel | 已实测：live2.md §3、§10；cancel 见 live.md 实测记录 |
-| 2 | 模型上下文 1000000/300000、输出 40000 | hy4 与 deepseek-v4.1-flash 有 1700018 字符通过、1710018 字符 439966 的实测边界；输出按 400 个对象 39973 tokens 截断与 300 个对象 31607 tokens 完整结束实测，见 live2.md §10。deepseek-v4-pro 取 300000/40000，能力未测、未压测，见 §12；固定字段见 §11 |
+| 2 | 模型上下文 1,000,000、输出 40,000 | hy4 与 deepseek-v4.1-flash 有 1700018 字符通过、1710018 字符 439966 的实测边界；输出仅 hy4 实测 39973 tokens 截断/300 对象 31607 完整，见 live2.md §10。deepseek-v4-pro 的 context 取 2026-12-16 `USAGE_UPDATE.size:1000000`，边界与输出未压测，能力已于 2026-12-16 实测（live-20261216.md） |
 | 3 | 附件通道 | 未实现；图片/文件返回 400（本地策略）；在线文档与模板不实现 |
 | 4 | readstream/history/runtimes/artifacts/feedback | 不实现；断线由宿主重试，会话管理不提供 |
 | 5 | 导出账号去重与过期跳过 | 共享模块未按 `accountId` 去重、未跳过 `signIn=expired`（skill 6.7 第 6 条）；本轮限定目录，未改共享模块 |
@@ -203,6 +213,8 @@
 | 9 | 真实账号登录 | 本轮未重新扫码；登录成功与 cookie 名沿用 live.md 抓包实证 |
 | 11 | 已用尽但有发放量的池 | 客户端隐藏该池；插件按 8.2 判定表第 3 行输出 100% 已用条，parity 标未对齐 |
 | 10 | 插件函数名 | `TdocsPlugin` 含 provider id；仅为标识符，不参与请求，check 要求以 `Plugin` 结尾 |
+| 12 | 2026-12-16 模型来源 | 小程序包无模型目录/能力/限额/免费标记静态表；显示名/free/1M 取官方 UI 截图，能力与计费取插件链路实测（live-20261216.md） |
+| 13 | 439902/439903 等客户端码 | 未在真实账号触发；按 `captures/error-codes.json` 客户端码表映射并保留上游原文，后续实测可复核 |
 
 ## 复现命令
 

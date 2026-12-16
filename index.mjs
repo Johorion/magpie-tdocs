@@ -133,6 +133,9 @@ export async function TdocsPlugin(context = {}, options = {}) {
         if (result.completed.length > 0 && result.earned > 0) {
           return { outcome: "claimed", credit: result.earned, message }
         }
+        if (!result.hadPending && result.todayEarned > 0) {
+          return { outcome: "claimed", credit: result.todayEarned, message }
+        }
         return { outcome: "done", message }
       },
 

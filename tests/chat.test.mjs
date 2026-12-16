@@ -206,12 +206,12 @@ test("流式把文本、合并增量与思考转成 OpenAI SSE，未声明的工
   assert.equal(chunks.at(-1).choices[0].finish_reason, "stop")
 })
 
-test("默认模型请求 auto，deepseek 模型固定 model_id，未知模型不加字段", async () => {
+test("默认模型请求 auto，deepseek 模型固定 model_id，未知模型原样发送", async () => {
   const events = [
     { type: "TEXT_MESSAGE_CONTENT", delta: "好" },
     { type: "RUN_FINISHED" },
   ]
-  const { calls, fetchImpl } = recordingFetch(Array.from({ length: 7 }, () => upstreamResponse(events)))
+  const { calls, fetchImpl } = recordingFetch(Array.from({ length: 8 }, () => upstreamResponse(events)))
   const run = (model) => chatResponse({
     credential: CREDENTIAL,
     body: { model, stream: false, messages: [{ role: "user", content: "hi" }] },
@@ -220,17 +220,19 @@ test("默认模型请求 auto，deepseek 模型固定 model_id，未知模型不
   await run(MODEL_ID)
   await run(DEEPSEEK_MODEL_ID)
   await run("unknown-model")
+  await run("tdocs/unknown-model")
   await run(`tdocs/${MODEL_ID}`)
   await run(`tdocs/${DEEPSEEK_MODEL_ID}`)
   await run(DEEPSEEK_PRO_MODEL_ID)
   await run(`tdocs/${DEEPSEEK_PRO_MODEL_ID}`)
   assert.deepEqual(calls[0].body.model, { model_id: AUTO_MODEL_ID })
   assert.deepEqual(calls[1].body.model, { model_id: DEEPSEEK_MODEL_ID })
-  assert.equal("model" in calls[2].body, false)
-  assert.deepEqual(calls[3].body.model, { model_id: AUTO_MODEL_ID })
-  assert.deepEqual(calls[4].body.model, { model_id: DEEPSEEK_MODEL_ID })
-  assert.deepEqual(calls[5].body.model, { model_id: DEEPSEEK_PRO_MODEL_ID })
+  assert.deepEqual(calls[2].body.model, { model_id: "unknown-model" })
+  assert.deepEqual(calls[3].body.model, { model_id: "unknown-model" })
+  assert.deepEqual(calls[4].body.model, { model_id: AUTO_MODEL_ID })
+  assert.deepEqual(calls[5].body.model, { model_id: DEEPSEEK_MODEL_ID })
   assert.deepEqual(calls[6].body.model, { model_id: DEEPSEEK_PRO_MODEL_ID })
+  assert.deepEqual(calls[7].body.model, { model_id: DEEPSEEK_PRO_MODEL_ID })
 })
 
 test("流式兼容 CRLF、BOM 与注释行", async () => {
@@ -250,8 +252,26 @@ test("RUN_ERROR 在流内转成错误帧", async () => {
   const { fetchImpl } = recordingFetch([upstreamResponse(events)])
   const response = await chatResponse({ credential: CREDENTIAL, body: { stream: true, messages: [{ role: "user", content: "hi" }] }, fetchImpl })
   const text = await response.text()
-  assert.match(text, /retcode 439907/)
+  assert.match(text, /用户积分不足，无法执行操作/)
   assert.ok(text.trimEnd().endsWith("data: [DONE]"))
+})
+
+test("首帧就是 RUN_ERROR 时返回真实状态 JSON，不先给 200 SSE", async () => {
+  const events = [{ type: "RUN_ERROR", retcode: 12100, message: "尚未登录" }]
+  const { fetchImpl } = recordingFetch([upstreamResponse(events)])
+  const response = await chatResponse({ credential: CREDENTIAL, body: { stream: true, messages: [{ role: "user", content: "hi" }] }, fetchImpl })
+  assert.equal(response.status, 401)
+  assert.equal(response.headers.get("X-Magpie-Sign-In"), "expired")
+  assert.match(response.headers.get("content-type"), /application\/json/)
+  assert.equal((await response.json()).error.message, "尚未登录")
+})
+
+test("首帧 RUN_ERROR 保留上游状态与文案", async () => {
+  const events = [{ type: "RUN_ERROR", retcode: 11510, message: "runtime not found" }]
+  const { fetchImpl } = recordingFetch([upstreamResponse(events)])
+  const response = await chatResponse({ credential: CREDENTIAL, body: { stream: true, messages: [{ role: "user", content: "hi" }] }, fetchImpl })
+  assert.equal(response.status, 404)
+  assert.equal((await response.json()).error.message, "runtime not found")
 })
 
 test("上游返回 JSON 11007 时按 400 返回上游原文，不标记登录失效", async () => {
@@ -266,14 +286,23 @@ test("上游返回 JSON 11007 时按 400 返回上游原文，不标记登录失
   assert.equal(payload.error.message, "非法请求")
 })
 
-test("上游返回未实测的 439902 时按 502 透传原文，不标记登录失效", async () => {
+test("上游返回 439902 时映射 401 并标记登录失效", async () => {
   const fetchImpl = async () => new Response(JSON.stringify({ retcode: 439902, msg: "登录已失效" }), {
     status: 200,
     headers: { "content-type": "application/json" },
   })
   const response = await chatResponse({ credential: CREDENTIAL, body: { stream: true, messages: [{ role: "user", content: "hi" }] }, fetchImpl })
-  assert.equal(response.status, 502)
-  assert.equal(response.headers.get("X-Magpie-Sign-In"), null)
+  assert.equal(response.status, 401)
+  assert.equal(response.headers.get("X-Magpie-Sign-In"), "expired")
+  assert.equal((await response.json()).error.message, "登录已失效")
+})
+
+test("首帧 RUN_ERROR 439923 映射 404 并保留上游原文", async () => {
+  const events = [{ type: "RUN_ERROR", retcode: 439923, message: "所选模型不存在或未开放" }]
+  const { fetchImpl } = recordingFetch([upstreamResponse(events)])
+  const response = await chatResponse({ credential: CREDENTIAL, body: { stream: true, model: "unknown-model", messages: [{ role: "user", content: "hi" }] }, fetchImpl })
+  assert.equal(response.status, 404)
+  assert.equal((await response.json()).error.message, "所选模型不存在或未开放")
 })
 
 test("content-type 是 SSE 但首块是 JSON 错误时同样按错误返回", async () => {
@@ -300,7 +329,7 @@ test("非流式返回 OpenAI completion", async () => {
   assert.equal(payload.model, "any-model")
   assert.equal(payload.choices[0].message.content, "答")
   assert.equal(payload.choices[0].message.reasoning_content, "思")
-  assert.deepEqual(payload.usage, { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 })
+  assert.equal("usage" in payload, false)
 })
 
 test("thread 复用：首轮发完整 prompt，次轮只发最后一条 user", async () => {
@@ -327,7 +356,7 @@ test("thread 复用：首轮发完整 prompt，次轮只发最后一条 user", a
   assert.equal(calls[1].body.messages[0].content_parts[0].text, "第二问")
 })
 
-test("439903 不重试，未实测码按 502 透传原文", async () => {
+test("439903 不重试，按业务码映射 403 并保留上游原文", async () => {
   _internal.resetThreads()
   const responses = [
     upstreamResponse([{ type: "RUN_STARTED", threadId: "t1" }, { type: "TEXT_MESSAGE_CONTENT", delta: "答" }, { type: "RUN_FINISHED" }]),
@@ -342,9 +371,9 @@ test("439903 不重试，未实测码按 502 透传原文", async () => {
   const second = await chatResponse({ credential: CREDENTIAL, sessionId: "s2", body: { stream: true, messages: [{ role: "user", content: "第二问" }] }, fetchImpl })
   assert.equal(calls.length, 2)
   assert.equal(calls[1].body.thread_id, "t1")
-  assert.equal(second.status, 502)
+  assert.equal(second.status, 403)
   assert.equal(second.headers.get("X-Magpie-Sign-In"), null)
-  assert.equal((await second.json()).error.message, "retcode 439903：没有该会话的访问权限")
+  assert.equal((await second.json()).error.message, "没有该会话的访问权限")
 })
 
 test("同一 sessionId 不同账号不复用 thread", async () => {
@@ -484,12 +513,21 @@ test("宿主中止时只发送一次 cancel", async () => {
   assert.equal(cancels[0].thread_id, "t8")
 })
 
-test("上游 HTTP 401 原样返回并带 kept", async () => {
+test("上游裸 401 原样返回，不写 X-Magpie-Sign-In", async () => {
   const fetchImpl = async () => new Response("未授权", { status: 401, headers: { "content-type": "text/plain" } })
   const response = await chatResponse({ credential: CREDENTIAL, body: { stream: true, messages: [{ role: "user", content: "hi" }] }, fetchImpl })
   assert.equal(response.status, 401)
-  assert.equal(response.headers.get("X-Magpie-Sign-In"), "kept")
+  assert.equal(response.headers.get("X-Magpie-Sign-In"), null)
   assert.equal(await response.text(), "未授权")
+})
+
+test("上游 401 带登录失效证据时原样正文并写 expired", async () => {
+  const body = JSON.stringify({ retcode: 12100, msg: "尚未登录" })
+  const fetchImpl = async () => new Response(body, { status: 401, headers: { "content-type": "application/json" } })
+  const response = await chatResponse({ credential: CREDENTIAL, body: { stream: true, messages: [{ role: "user", content: "hi" }] }, fetchImpl })
+  assert.equal(response.status, 401)
+  assert.equal(response.headers.get("X-Magpie-Sign-In"), "expired")
+  assert.equal(await response.text(), body)
 })
 
 test("上游 HTTP 402 原样返回并带 kept", async () => {
@@ -501,11 +539,23 @@ test("上游 HTTP 402 原样返回并带 kept", async () => {
 })
 
 test("上游其它非 2xx 原样返回，不加 signIn", async () => {
-  const fetchImpl = async () => new Response("上游维护中", { status: 503, headers: { "content-type": "text/plain" } })
+  for (const status of [403, 404, 500, 503]) {
+    const fetchImpl = async () => new Response(`upstream ${status}`, { status, headers: { "content-type": "text/plain", "x-trace-id": "t-1" } })
+    const response = await chatResponse({ credential: CREDENTIAL, body: { stream: true, messages: [{ role: "user", content: "hi" }] }, fetchImpl })
+    assert.equal(response.status, status)
+    assert.equal(response.headers.get("X-Magpie-Sign-In"), null)
+    assert.equal(response.headers.get("x-trace-id"), "t-1")
+    assert.equal(await response.text(), `upstream ${status}`)
+  }
+})
+
+test("上游 429 原样保留 Retry-After、状态与正文", async () => {
+  const fetchImpl = async () => new Response("slow down", { status: 429, headers: { "content-type": "text/plain", "retry-after": "9" } })
   const response = await chatResponse({ credential: CREDENTIAL, body: { stream: true, messages: [{ role: "user", content: "hi" }] }, fetchImpl })
-  assert.equal(response.status, 503)
+  assert.equal(response.status, 429)
+  assert.equal(response.headers.get("retry-after"), "9")
   assert.equal(response.headers.get("X-Magpie-Sign-In"), null)
-  assert.equal(await response.text(), "上游维护中")
+  assert.equal(await response.text(), "slow down")
 })
 
 const TOOL_DEFINITION = {
@@ -543,25 +593,27 @@ test("请求体不发 tools/tool_choice，工具说明写进 prompt", async () =
   assert.equal(calls[0].body.tools, undefined)
   assert.equal(calls[0].body.tool_choice, undefined)
   const prompt = calls[0].body.messages[0].content_parts[0].text
-  assert.match(prompt, /你是一个请求解析器。/)
-  assert.match(prompt, /只输出 JSON，不要解释/)
-  assert.match(prompt, /\{"name": "工具名", "arguments": \{\.\.\.\}, "request_id": "[0-9a-f]{16}"\}/)
-  assert.match(prompt, /可用工具：/)
+  assert.match(prompt, /你是一个 JSON 格式转换器。/)
+  assert.match(prompt, /只输出这个 JSON，不要解释/)
+  assert.match(prompt, /\{"name": "名称", "arguments": \{\.\.\.\}, "request_id": "[0-9a-f]{16}"\}/)
+  assert.match(prompt, /可选的名称：/)
   assert.match(prompt, /read_file：读取文件/)
   assert.match(prompt, /参数：\{"type":"object"/)
   assert.match(prompt, /名称只能是 read_file。/)
   assert.match(prompt, /用户请求：hi/)
+  assert.equal(prompt.split("用户请求：hi").length - 1, 1)
   assert.equal(prompt.includes("<tool_call>"), false)
-  assert.equal(calls[1].body.messages[0].content_parts[0].text.includes("可用工具"), false)
+  assert.equal(prompt.includes("可用工具"), false)
+  assert.equal(calls[1].body.messages[0].content_parts[0].text.includes("可选的名称"), false)
 })
 
 test("tool_choice none 不加工具提示，required 加必须选择提示", async () => {
   const none = await buildPrompt([{ role: "user", content: "hi" }], { tools: [TOOL_DEFINITION], toolChoice: "none" })
-  assert.equal(none.prompt.includes("可用工具"), false)
-  assert.equal(none.prompt.includes("请求解析器"), false)
+  assert.equal(none.prompt.includes("可选的名称"), false)
+  assert.equal(none.prompt.includes("JSON 格式转换器"), false)
   const required = await buildPrompt([{ role: "user", content: "hi" }], { tools: [TOOL_DEFINITION], toolChoice: "required" })
-  assert.match(required.prompt, /可用工具：/)
-  assert.match(required.prompt, /必须选择一个工具。/)
+  assert.match(required.prompt, /可选的名称：/)
+  assert.match(required.prompt, /必须从上面的名称中选择一个。/)
   const named = await buildPrompt([{ role: "user", content: "hi" }], {
     tools: [TOOL_DEFINITION],
     toolChoice: { type: "function", function: { name: "read_file" } },
@@ -832,8 +884,8 @@ test("最后一条是 tool 结果时不加解析提示，也不解析工具", as
     { role: "tool", tool_call_id: "c1", name: "read_file", content: "文件内容" },
   ]
   const built = await buildPrompt(messages, { tools: [TOOL_DEFINITION] })
-  assert.equal(built.prompt.includes("请求解析器"), false)
-  assert.equal(built.threadText.includes("请求解析器"), false)
+  assert.equal(built.prompt.includes("JSON 格式转换器"), false)
+  assert.equal(built.threadText.includes("JSON 格式转换器"), false)
   const events = [
     { type: "TEXT_MESSAGE_CONTENT", delta: '{"name":"read_file","arguments":{"path":"a.txt"}}' },
     { type: "RUN_FINISHED" },

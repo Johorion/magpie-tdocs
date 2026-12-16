@@ -46,29 +46,33 @@ test("provider.models 返回默认、固定与 pro 三个真实 id 条目", asyn
   assert.equal(DEEPSEEK_PRO_MODEL_ID, "deepseek-v4-pro")
   const entry = models[MODEL_ID]
   assert.equal(entry.id, MODEL_ID)
-  assert.equal(entry.name, MODEL_ID)
+  assert.equal(entry.name, "Hy4 flash Free")
+  assert.equal(entry.free, true)
   assert.deepEqual(entry.limit, { context: 1000000, output: 40000 })
+  assert.deepEqual(entry.modalities, { input: ["text", "image"], output: ["text"] })
+  assert.equal(entry.tool_call, true)
   assert.deepEqual(entry.capabilities, {
     reasoning: true,
-    input: { text: true, image: true },
-    output: { text: true },
+    input: { text: true, image: true, audio: false, video: false, pdf: false },
+    output: { text: true, image: false, audio: false, video: false, pdf: false },
     toolcall: true,
   })
   const pinned = models[DEEPSEEK_MODEL_ID]
   assert.equal(pinned.id, DEEPSEEK_MODEL_ID)
-  assert.equal(pinned.name, "Deepseek-V4.1-Flash")
+  assert.equal(pinned.name, "DeepSeek V4.1 Flash")
+  assert.equal("free" in pinned, false)
   assert.deepEqual(pinned.limit, { context: 1000000, output: 40000 })
+  assert.deepEqual(pinned.modalities, { input: ["text", "image"], output: ["text"] })
+  assert.equal(pinned.tool_call, true)
   assert.deepEqual(pinned.capabilities, entry.capabilities)
   const pro = models[DEEPSEEK_PRO_MODEL_ID]
   assert.equal(pro.id, DEEPSEEK_PRO_MODEL_ID)
-  assert.equal(pro.name, DEEPSEEK_PRO_MODEL_ID)
-  assert.deepEqual(pro.limit, { context: 300000, output: 40000 })
-  assert.deepEqual(pro.capabilities, {
-    reasoning: false,
-    input: { text: true, image: false },
-    output: { text: true },
-    toolcall: false,
-  })
+  assert.equal(pro.name, "DeepSeek V4 Pro")
+  assert.equal("free" in pro, false)
+  assert.deepEqual(pro.limit, { context: 1000000, output: 40000 })
+  assert.deepEqual(pro.modalities, { input: ["text", "image"], output: ["text"] })
+  assert.equal(pro.tool_call, true)
+  assert.deepEqual(pro.capabilities, entry.capabilities)
   assert.equal(entry.capabilities.reasoning, true)
   assert.equal(entry.capabilities.toolcall, true)
   assert.deepEqual(providerModels(), models)
@@ -154,6 +158,7 @@ test("loader 对未知模型原样请求，不本地拒绝", async () => {
   }))
   assert.equal(response.status, 200)
   assert.equal(bodies.length, 1)
+  assert.deepEqual(bodies[0].model, { model_id: "not-in-catalog" })
 })
 
 test("usage 汇总额度窗口、余额与套餐名", async () => {
@@ -223,26 +228,26 @@ test("usage 把 11007 映射成上游原文错误", async () => {
   assert.deepEqual(usage.windows, [])
 })
 
-test("usage 在未实测的 439907 时不标记登录失效", async () => {
+test("usage 在 439907 时标记 kept 并保留上游文案", async () => {
   const fetchImpl = async () => new Response(JSON.stringify({ retcode: 439907, msg: "" }), {
     status: 200,
     headers: { "content-type": "application/json" },
   })
   const hooks = await TdocsPlugin({}, { fetch: fetchImpl })
   const usage = await hooks.auth.usage(getAuth)
-  assert.equal(usage.signIn, undefined)
-  assert.match(usage.error, /retcode 439907/)
+  assert.equal(usage.signIn, "kept")
+  assert.equal(usage.error, "用户积分不足，无法执行操作")
 })
 
-test("usage 在未实测的 439902 时不标记登录失效", async () => {
+test("usage 在 439902 时标记 expired 并保留上游文案", async () => {
   const fetchImpl = async () => new Response(JSON.stringify({ retcode: 439902, msg: "登录已失效" }), {
     status: 200,
     headers: { "content-type": "application/json" },
   })
   const hooks = await TdocsPlugin({}, { fetch: fetchImpl })
   const usage = await hooks.auth.usage(getAuth)
-  assert.equal(usage.error, "retcode 439902：登录已失效")
-  assert.equal(usage.signIn, undefined)
+  assert.equal(usage.error, "登录已失效")
+  assert.equal(usage.signIn, "expired")
 })
 
 test("usage 在未登录时返回空窗口", async () => {
@@ -252,11 +257,11 @@ test("usage 在未登录时返回空窗口", async () => {
   assert.deepEqual(usage.windows, [])
 })
 
-test("usage 在裸 401 时带 signIn kept", async () => {
+test("usage 在裸 401 时不再强写 signIn", async () => {
   const fetchImpl = async () => new Response("未授权", { status: 401 })
   const hooks = await TdocsPlugin({}, { fetch: fetchImpl })
   const usage = await hooks.auth.usage(getAuth)
-  assert.equal(usage.signIn, "kept")
+  assert.equal(usage.signIn, undefined)
   assert.deepEqual(usage.windows, [])
 })
 

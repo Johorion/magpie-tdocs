@@ -36,12 +36,12 @@
 | 1 | AI 聊天只有一个入口：`POST https://docs.qq.com/api/v6/agentgateway/chat`，响应是 AG-UI 协议的 SSE 流；客户端用 `wx.request` 的 `enableChunked` 增量读取 | 反编译实证 `74.js:15595`、`78.js:436-457` |
 | 2 | 断线续读用 `POST /api/v6/agentgateway/readstream`，body `{thread_id, cursor}`；`cursor` 来自 `history` 响应的 `result.next_cursor` | 反编译实证 `74.js:15456-15535`、`74.js:15580-15591` |
 | 3 | `thread_id` 与 `runtime_id` 是同一个标识：首轮 `RUN_STARTED.threadId` 返回，之后用于 history/cancel/artifacts/delete/rename/pin | 反编译实证 `74.js:15445`、`74.js:16952-16976`、`74.js:21641-21649` |
-| 4 | 客户端**不传模型**，也没有模型列表接口；服务端接受可选顶层 `model:{model_id}`：`auto`→`hy4-flash-free`，`deepseek-v4.1-flash` 与 `deepseek-v4-pro` 可固定，`hy4-flash-free` 返回 439923 | 反编译实证 `74.js:15421-15450`、`74.js:10541`；抓包实证 `live2.md` §11、§12 |
+| 4 | 客户端**不传模型**，也没有模型列表接口；服务端接受可选顶层 `model:{model_id}`：`auto`→`hy4-flash-free`，`deepseek-v4.1-flash` 与 `deepseek-v4-pro` 可固定，`hy4-flash-free` 返回 439923；目录外 id 原样发 `model_id` 由上游判定 | 反编译实证 `74.js:15421-15450`、`74.js:10541`；抓包实证 `live2.md` §11、§12、`live-20261216.md` |
 | 5 | 鉴权是 Cookie：`uid`、`uid_key`、`utype`（微信下为 `wx`）加 `wx_appid/wx_openid/wx_unionid`（有则带）；另有 CSRF 双提交 `TOK` Cookie + `xsrf` 查询参数 + `xsrf` body 字段 | 反编译实证 `deps/18.js:10646-10660`、`deps/18.js:8394-8418`、`deps/18.js:9721-9740` |
 | 6 | 没有 md5/sha/ticket 之类签名算法。agentgateway 请求头只有 `Content-Type`、`Accept`（SSE），其余由微信注入 | 反编译实证 `74.js:15346-15352`、`deps/18.js:3737-3753` |
 | 7 | SSE 事件名不是 `message/delta/done`，而是 AG-UI 的 `RUN_STARTED` / `TEXT_MESSAGE_CONTENT` / `TOOL_CALL_*` / `CUSTOM` / `RUN_FINISHED` / `RUN_ERROR` 等，且事件名写在 data JSON 的 `type` 字段里 | 反编译实证 `74.js:13725-13738`、`74.js:15318-15328` |
 | 8 | `X-Trace-Id` 只从**响应头**读取，随后以 `CUSTOM` 事件 `docs-chatbox/trace-id` 注入流，作用是替换本地 user 消息 id；该 id 就是反馈接口的 `message_id` | 反编译实证 `74.js:15159`、`74.js:15355-15370`、`74.js:14745-14776`、`74.js:18816-18828` |
-| 9 | 业务错误码集中在 `439902`–`439907`；`439907` 是积分不足；`439960`–`439999` 由服务端附加错误，客户端静默吞掉 | 反编译实证 `74.js:18505-18524`、`74.js:18675-18715` |
+| 9 | 业务错误码集中在 `439902`–`439907`；`439907` 是积分不足；`439923` 所选模型不存在或未开放、`439966` 对话内容超出模型上限（2026-12-13 实测）；`439960`–`439999` 其余为服务端附加错误，客户端静默吞掉 | 反编译实证 `74.js:18505-18524`、`74.js:18675-18715`；抓包实证 `live2.md` §10–§12 |
 | 10 | 网关是 docs.qq.com 自有 `/api/v6/agentgateway`，本包内没有任何 WorkBuddy / 元宝转发证据；WorkBuddy 只出现在「分享到 WorkBuddy」 | 反编译实证（全包检索，§11） |
 | 11 | 小程序内本地文件上传已下线（`MpFileService.uploadLocalFile` 直接报错），附件只支持「腾讯文档在线文档」与微信聊天文件导入页 | 反编译实证 `74.js:15650-15673` |
 | 12 | 原线索里的 `tux-meter-sdk.js` 是 TUX 问卷/触达 SDK（`tux.qq.com`），不是混元计量 | 反编译实证 `home-v2.js:6487-6504`、`tux-meter-sdk.js:168` |
@@ -584,6 +584,8 @@ cgicode || cgiCode || retcode || retCode || ret || code || 0
 | `439905` | 参数错误 | 请求参数有误,请检查后重试 |
 | `439906` | 限流 | 操作过于频繁,请稍后再试 |
 | `439907` | 积分不足 | 用户积分不足，无法执行操作 |
+| `439923` | 所选模型不存在或未开放（实测） | 所选模型不存在或未开放 |
+| `439966` | 对话内容超出模型上限（实测） | 对话内容超出模型上限 |
 
 实测 `RUN_ERROR`（本轮，脚本临时目录，帧未入库，可复现）：
 
@@ -591,8 +593,11 @@ cgicode || cgiCode || retcode || retCode || ret || code || 0
 |---|---|---|
 | 假 thread_id | `11510` | runtime not found |
 | 缺 messages | `11607` | messages is required |
+| 固定不存在的 model_id | `439923` | 所选模型不存在或未开放 |
+| 超过上下文上限 | `439966` | 对话内容超出模型上限 |
 
-- `4399xx` 系本轮未触发，仍保留上面的代码映射；不要把 4399xx 当作实际优先返回。
+- `4399xx` 系客户端码表与 2026-12-13/16 实测；插件按语义映射为 401/403/502/400/429/402/404 并保留上游原文（`live-20261216.md` §4）。
+- `439960`–`439999` 中未被客户端码表覆盖的码按 502 保留原文（含 439923/439966 已单独映射）。
 - 无 cookie 的 chat 不走 `RUN_ERROR`，而是 HTTP 200 JSON `{"retcode":12100,"msg":"尚未登录"}`（§2.5）。
 
 特殊处理：
@@ -692,6 +697,8 @@ cgicode || cgiCode || retcode || retCode || ret || code || 0
 
 实测补充（2026-12-13，插件链路）：服务端接受顶层 `model: {model_id}`。`model_id:"auto"` 等同默认（`hy4-flash-free`）；`model_id:"deepseek-v4.1-flash"` 固定到 deepseek（`TURN_MODEL.model_id` 回显，`usage.model_id` 为 deepseek，短请求 0.04 积分，`usage.size` 300000）；`model_id:"deepseek-v4-pro"` 同样固定，短请求 6.27 积分、`usage.size` 300000；`model_id:"hy4-flash-free"` 返回 `RUN_ERROR 439923 所选模型不存在或未开放`；`model` 传字符串返回 `RUN_ERROR 11607 proto syntax error`。没有模型列表接口，候选探测见 `live2.md` §12；其余字段见 §11。
 
+2026-12-16 复核（`live-20261216.md`）：三个模型 `USAGE_UPDATE.size` 均为 `1000000`（旧记录的 300000 已过期）；显示名按官方 UI 为 `Hy4 flash Free` / `DeepSeek V4.1 Flash` / `DeepSeek V4 Pro`；`hy4-flash-free` 全部请求 0 积分（`free:true`），两个 deepseek 按量扣费；三模型 `response_model_id` 对固定 model 为空；`reasoning`、`image`、`toolcall` 三模型均实测 true。目录外非空 id 原样发 `model:{model_id}`（去掉 `tdocs/` 前缀），上游回 439923；只有空 model 不发字段。
+
 逐个字段核对：
 
 | 字段 | `/chat` 请求里 | 本包内真实取值/出现位置 |
@@ -719,7 +726,7 @@ cgicode || cgiCode || retcode || retCode || ret || code || 0
 
 - 客户端协议上**预留**了模型信息通道，但本版本不消费（`TURN_MODEL` 也没有对应 CUSTOM 分支）。
 - 默认模型名：本次实测来自 `CUSTOM/TURN_MODEL`——首帧 `{"model_id":"auto","response_model_id":"","response_model_name":""}`，随后 `{"model_id":"auto","response_model_id":"hy4-flash-free","response_model_name":""}`。即请求侧默认 `model_id:"auto"`，服务端解析为 `hy4-flash-free`；显式 `model_id:"deepseek-v4.1-flash"` 可固定到 `deepseek-v4.1-flash`，见 §6.1 与 `live2.md` §11。
-- 客户端不发送模型字段；插件可在选中固定模型时附加 `model: {model_id}`，默认与未知 id 不加字段（§6.1）。
+- 客户端不发送模型字段；插件在选中已知模型时附加 `model: {model_id}`（hy4 发 `auto`，deepseek 发同名 id），目录外非空 id 原样发 `model_id`，只有空 model 不发字段（§6.1、`live-20261216.md`）。
 
 ### 6.4 网关归属
 
@@ -898,11 +905,11 @@ Cookie: uid=<uid>; uid_key=<uid_key>; utype=<wx|qq>; TOK=<tok>
 
 1. `readstream` 的 `cursor` 精确语义（服务端从哪个偏移开始重放、cursor 是否不透明字符串）。客户端只透传。
 2. ~~SSE 心跳~~ 已关闭（抓包实证）：心跳是 `data:` 帧 `{"type":"CUSTOM","name":"heartbeat","value":null}`，约 5001ms 一帧，不是 SSE 注释行；客户端忽略该 CUSTOM（`live2.md` §3.1、§6）。
-3. `RUN_ERROR.retcode` 与 `code` 的取值域；本包只映射 6 个 4399xx 码。
+3. `RUN_ERROR.retcode` 与 `code` 的取值域；本包只映射 6 个 4399xx 码，另实测 439923/439966（`live-20261216.md` §4）。
 4. `resume` / `toolResults` 两个字段的服务端语义：客户端代码支持但当前构建不发送。
 5. `message_id`（traceId）在服务端的生成规则与唯一性。
 6. 服务端是否校验 `Referer`/UA/`utype`/`wx_openid`；PC Cookie 复用是否被接受。
-7. 完整模型列表与上游供应商（混元/元宝/WorkBuddy）未公开，也没有模型列表接口；已验证 `auto`→`hy4-flash-free`，`deepseek-v4.1-flash` 与 `deepseek-v4-pro` 可固定，`hy4-flash-free` 不可直接选（439923）；`deepseek-v4.1`、`deepseek-v4-flash`、`hy4`、`hy4-flash`、`hunyuan-turbos`、`hunyuan-2.0` 均 439923，见 `live2.md` §11、§12。
+7. 完整模型列表与上游供应商（混元/元宝/WorkBuddy）未公开，也没有模型列表接口；已验证 `auto`→`hy4-flash-free`，`deepseek-v4.1-flash` 与 `deepseek-v4-pro` 可固定，`hy4-flash-free` 不可直接选（439923）；`deepseek-v4.1`、`deepseek-v4-flash`、`hy4`、`hy4-flash`、`hunyuan-turbos`、`hunyuan-2.0` 均 439923，见 `live2.md` §11、§12、`live-20261216.md`；小程序包无模型能力/限额/免费标记静态表。
 8. `channel` 取 `home` 与 `desktop` 时服务端行为差异（本包只有这两个值）。
 9. `POST /api/v6/agentgateway/chat` 在「提交 AskUserQuestion 答案」时是否返回 JSON 而非 SSE：客户端用 `httpRequest` 并把响应当对象读 `code/retcode`（`74.js:17049-17062`、`17124-17134`），但同一路径正常聊天是 SSE。**推断**：答案提交由服务端返回 JSON、原 SSE 连接继续推后续事件；需抓包确认。
 10. `artifacts` 接口的 `size` 字段是否存在（客户端只读 `file_id/title/url/mime_type/create_time_ms`）。
@@ -1055,12 +1062,12 @@ Cookie: uid=<uid>; uid_key=<uid_key>; utype=<wx|qq>; TOK=<tok>
 | `tools` 透传字段 | 没有。`/chat` body 只有 `thread_id`、`messages`、`contexts`，可选 `resume`、`toolResults`；全包检索 `"tools"`、`tool_choice`、`toolChoice`、`function_call` 无命中 | `74.js:15438-15444`；检索范围 `packages/miniapp-home` 全部 JS |
 | 原生 `tools` / `tool_choice` | 上游不接受。实测模型回复「我这边没法直接调用你提到的 get_weather 工具」，改用自带 `Search` | 抓包实证（主对话实测，脚本临时目录，可复现） |
 | 伪装 `<tool_call>` 提示词（「可用工具 + `<tool_call>` 格式」） | 被拒。用户在问题中提到工具名时，模型答「我没有该工具，无法按格式调用」，`finish_reason:"stop"` | 抓包实证（主对话实测，脚本临时目录，可复现） |
-| 请求解析器话术 | 有效。把任务描述成「把用户请求转换成 JSON」，不叫调用工具；两种措辞都成功输出 `{"name":"get_weather","arguments":{"city":"北京"}}`，用户问题带「用 get_weather 工具」也不影响 | 抓包实证（主对话实测，脚本临时目录，可复现） |
+| JSON 格式转换器话术 | 有效。把任务描述成「JSON 格式转换器…只输出这个 JSON」，不叫调用工具；2026-12-16 三模型流式/非流式均输出 `tool_calls`。旧「请求解析器…可用工具」被 deepseek 当注入拒绝 | 抓包实证（`live-20261216.md` §3） |
 | 宿主能否注册工具给上游 | 不能。`AgentController.useTool` 只写本地注册表；`ToolExecutor.executeBatch` 虽会生成 `{resume, toolResults}`，但全包无调用点，`query` 也没有调用方传这两个字段 | `74.js:14873`、`74.js:14802-14840`、`74.js:15434-15438` |
 | 唯一的双向工具 | `AskUserQuestion`：服务端下发 `TOOL_CALL_START`（含 `answer_token`），客户端弹卡片，答案以 `role:"tool"` 消息 POST 回 `/chat` | `74.js:17002-17070`、`74.js:17124-17134` |
 | 抓包观察到的服务端工具 | `Terminal`。`TOOL_CALL_START.toolCallName="Terminal"`，args 为 `{"command":"...","description":"..."}`，`TOOL_CALL_RESULT.content` 是执行结果摘要 JSON（`exitCode`/`stdout_bytes` 等），不含 stdout 原文 | 抓包实证 `captures/live2-chat-tool.sse.txt`（同目录，非本轮产生） |
 
-0.1.1 起，插件在请求解析器话术里加一次性 `request_id`，只接受整段 JSON 或 `<tool_call>` 标签且 `request_id` 匹配的调用；正文里的 JSON、缺 id、错 id 与非法 JSON 回落文本。用户与工具结果里的字面 `<tool_call>` 在进 prompt 前转义。真实账号经插件链路复测：`finish_reason:"tool_calls"`，参数 `{"city":"北京"}`（2026-12-13）。
+0.1.1 起，插件在提示词里加一次性 `request_id`，只接受整段 JSON 或 `<tool_call>` 标签且 `request_id` 匹配的调用；正文里的 JSON、缺 id、错 id 与非法 JSON 回落文本。用户与工具结果里的字面 `<tool_call>` 在进 prompt 前转义。2026-12-16 起提示词改为单段「JSON 格式转换器」且不重复用户正文；三个模型 `stream:false/true` 均实测 `finish_reason:"tool_calls"`（`live-20261216.md` §3）。
 
 `AskUserQuestion` 参数形状（从代码校验逻辑提取）：
 
@@ -1081,7 +1088,7 @@ Cookie: uid=<uid>; uid_key=<uid_key>; utype=<wx|qq>; TOK=<tok>
 
 - **反编译实证**。
 - 明确回答：**插件无法把原生客户端工具透传给上游**。代码证据有三条：①请求体没有 `tools`/`tool_choice` 字段；②没有「工具 schema 上报」代码；③客户端只执行本地注册的 `AskUserQuestion`，其它工具调用只收集不执行（推断：由服务端执行）。唯一可回传的是 `toolResults`/`resume`，但当前无调用点（推断：预留给宿主/未来版本）。
-- 实测替代方案：原生 `tools` 无效；伪装 `<tool_call>` 会被拒（模型答「我没有该工具，无法按格式调用」，`finish_reason:"stop"`）；**请求解析器话术有效**——把任务描述成「把用户请求转换成 JSON」，不叫调用工具，模型输出 `{"name":"get_weather","arguments":{"city":"北京"}}`，用户问题带工具名也不影响。插件按请求解析器实现（抓包实证，主对话实测，脚本临时目录，可复现）。
+- 实测替代方案：原生 `tools` 无效；伪装 `<tool_call>` 会被拒；**JSON 格式转换器话术有效**——把任务描述成「把用户请求转换成一个 JSON 对象」，不叫调用工具；2026-12-16 新提示词（不重复用户正文）在 hy4 / deepseek-v4.1-flash / deepseek-v4-pro 流式与非流式均通过（`live-20261216.md` §3）。插件按此实现。
 
 ### 14.5 推理（REASONING_*）
 

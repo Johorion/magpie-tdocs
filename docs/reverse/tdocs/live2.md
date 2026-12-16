@@ -2,6 +2,8 @@
 
 实测日期：2026-12-13，时间为北京时间（UTC+8）。
 
+> 2026-12-16 复核更新见 `live-20261216.md`：模型显示名、`free`、pro 的能力与 context、未知模型原样发送、工具提示词与 4399xx 映射已变化；本文保留 2026-12-13 原始记录。当前实现结论以 `live-20261216.md`、`protocol.md` 与 `reconcile.md` 为准。
+
 实测对象：`https://docs.qq.com` 的 Cookie 通道，目标是在第一轮 `live.md` 定位 11007 根因之后，验证 `/api/v6/agentgateway/*` 的成功路径、SSE 真实帧，以及图片、附件、工具、推理、视频五项能力。
 
 证据等级沿用逆向文档的约定。本文件即原始记录来源，实测结论一律标 **抓包实证**，未执行项标 **未实测**。原始帧见 `captures/live2-*.sse.txt`，结构化摘要见 `captures/live2-summary.json`。全部凭据已脱敏，仓库内不存在可用于登录的完整凭据。
@@ -586,10 +588,10 @@ TOOL_CALL_RESULT{content:"{\"exitCode\":0,\"interrupted\":false,\"sandboxDenied\
 
 ### 12.4 provider.models 结论
 
-| id | 显示名 | limit | capabilities |
+| id | 显示名（2026-12-16 官方 UI） | limit | capabilities |
 |---|---|---|---|
-| `hy4-flash-free` | `hy4-flash-free` | 1000000 / 40000 | reasoning、文本、图片、toolcall = true |
-| `deepseek-v4.1-flash` | `Deepseek-V4.1-Flash` | 1000000 / 40000 | reasoning、文本、图片、toolcall = true |
-| `deepseek-v4-pro` | `deepseek-v4-pro` | 300000 / 40000 | 文本 true；reasoning、image、toolcall 未实测按 false |
+| `hy4-flash-free` | `Hy4 flash Free`（free） | 1000000 / 40000 | reasoning、文本、图片、toolcall = true |
+| `deepseek-v4.1-flash` | `DeepSeek V4.1 Flash` | 1000000 / 40000 | reasoning、文本、图片、toolcall = true |
+| `deepseek-v4-pro` | `DeepSeek V4 Pro` | 1000000 / 40000 | reasoning、文本、图片、toolcall = true（2026-12-16 实测） |
 
-`deepseek-v4-pro` 的 context 取 `USAGE_UPDATE.size:300000`；output 40000 是保守值，未压测。没有模型列表接口；其余 6 个候选全部 439923，当前只暴露 3 个实测可用 id。
+2026-12-16 复核：三模型 `USAGE_UPDATE.size:1000000`，`hy4` 0 积分、两个 deepseek 按量扣费，工具/图片/流式/非流式实测见 `live-20261216.md`。`deepseek-v4-pro` 的 context 边界与 output 未压测，output 40000 为保守档；没有模型列表接口，只暴露 3 个实测可用 id。

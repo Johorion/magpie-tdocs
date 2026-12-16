@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-16",
+  "account": {
+    "plan": "免费版",
+    "vip_level": 1,
+    "quota": {
+      "documentTask.remainingDisplay": "122.46",
+      "documentTask.cycleGrantDisplay": "",
+      "documentTask.nextExpireTime": "1799834842",
+      "documentTask.nextExpireAmountDisplay": "22.46",
+      "documentTotalDisplay": "200.00",
+      "documentIdentity.remainingDisplay": "0.00",
+      "documentPurchased.remainingDisplay": "0.00",
+      "combinedBalanceAvailable": false
+    },
+    "usage_card_windows": [
+      { "name": "任务积分", "balance": 122.46, "balanceText": "122.46", "unit": "积分" }
+    ],
+    "balance_before": "122.46",
+    "balance_after": "118.46"
+  },
+  "models": [
+    { "id": "hy4-flash-free", "name": "Hy4 flash Free", "free": true, "context": 1000000, "output": 40000, "reasoning": true, "image": true, "toolcall": true },
+    { "id": "deepseek-v4.1-flash", "name": "DeepSeek V4.1 Flash", "free": false, "context": 1000000, "output": 40000, "reasoning": true, "image": true, "toolcall": true },
+    { "id": "deepseek-v4-pro", "name": "DeepSeek V4 Pro", "free": false, "context": 1000000, "output": 40000, "reasoning": true, "image": true, "toolcall": true }
+  ],
+  "runs": [
+    { "model": "hy4-flash-free", "case": "text-nonstream", "http": 200, "credits": "0.00", "finish": "stop" },
+    { "model": "hy4-flash-free", "case": "text-stream", "http": 200, "credits": "0.00", "finish": "stop" },
+    { "model": "hy4-flash-free", "case": "tools-nonstream", "http": 200, "credits": "0.00", "tool_calls": ["get_server_time"], "finish": "tool_calls" },
+    { "model": "hy4-flash-free", "case": "tools-stream", "http": 200, "credits": "0.00", "tool_calls": ["get_server_time"], "finish": "tool_calls" },
+    { "model": "hy4-flash-free", "case": "image-nonstream", "http": 200, "credits": "0.00", "content": "红色" },
+    { "model": "deepseek-v4.1-flash", "case": "text-nonstream", "http": 200, "credits": "0.05", "finish": "stop" },
+    { "model": "deepseek-v4.1-flash", "case": "text-stream", "http": 200, "credits": "0.04", "size": 1000000, "finish": "stop" },
+    { "model": "deepseek-v4.1-flash", "case": "tools-nonstream-old-prompt", "http": 200, "credits": "0.15", "tool_calls": [], "finish": "stop" },
+    { "model": "deepseek-v4.1-flash", "case": "tools-stream-old-prompt", "http": 200, "credits": "0.34", "tool_calls": [], "finish": "stop" },
+    { "model": "deepseek-v4.1-flash", "case": "tools-nonstream-new-prompt", "http": 200, "credits": "0.07", "tool_calls": ["get_server_time"], "finish": "tool_calls" },
+    { "model": "deepseek-v4.1-flash", "case": "tools-stream-new-prompt", "http": 200, "credits": "0.10", "tool_calls": ["get_server_time"], "finish": "tool_calls" },
+    { "model": "deepseek-v4.1-flash", "case": "image-nonstream", "http": 200, "credits": "0.20", "content": "红色" },
+    { "model": "deepseek-v4-pro", "case": "text-nonstream", "http": 200, "credits": "0.24", "finish": "stop" },
+    { "model": "deepseek-v4-pro", "case": "text-stream", "http": 200, "credits": "0.24", "size": 1000000, "finish": "stop" },
+    { "model": "deepseek-v4-pro", "case": "image-nonstream", "http": 200, "credits": "1.97", "content": "红色", "reasoning_chars": 1103 },
+    { "model": "deepseek-v4-pro", "case": "tools-nonstream-new-prompt", "http": 200, "credits": "0.30", "tool_calls": ["get_server_time"], "finish": "tool_calls" },
+    { "model": "deepseek-v4-pro", "case": "tools-stream-new-prompt", "http": 200, "credits": "0.30", "tool_calls": ["get_server_time"], "finish": "tool_calls" }
+  ],
+  "batch_balances": [
+    { "after": "hy4 tests", "balance": "122.46" },
+    { "after": "deepseek-v4.1-flash all", "balance": "121.68" },
+    { "after": "deepseek-v4-pro basic", "balance": "119.23" },
+    { "after": "deepseek-v4.1-flash tools new prompt", "balance": "119.06" },
+    { "after": "hy4 tools new prompt", "balance": "119.06" },
+    { "after": "deepseek-v4-pro tools new prompt", "balance": "118.46" }
+  ]
+}
